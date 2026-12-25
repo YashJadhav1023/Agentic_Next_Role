@@ -278,7 +278,11 @@ td:last-child, th:last-child { padding-right: 0; }
 .onboarding { list-style: none; counter-reset: setup; display: grid; gap: 20px; background: var(--light); padding: 36px; box-shadow: var(--cast); border-radius: 28px; font-weight: 600; }
 .onboarding li { display: flex; align-items: center; gap: 16px; }
 .onboarding li::before { content: counter(setup); counter-increment: setup; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--brand); flex: none; width: 40px; height: 40px; }
-footer .container { display: flex; justify-content: space-between; align-items: center; padding-block: 36px; }
+.email-link { color: var(--hover); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.email-link:hover { color: var(--ink); }
+footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding-block: 36px; }
+.footer-contact { display: grid; justify-items: start; gap: 12px; }
+#contact { font-style: normal; color: var(--body); font-size: .9375rem; }
 footer .brand { font-size: 1.25rem; }
 footer .brand img { width: 32px; }
 
@@ -388,7 +392,8 @@ footer .brand img { width: 32px; }
   #download .onboarding { font-size: .9375rem; gap: 16px; }
   .results-grid { margin-top: 32px; }
   td, th { font-size: .875rem; padding: 12px 8px 12px 0; }
-  footer .container { flex-direction: column; gap: 24px; }
+  footer .container { flex-direction: column; text-align: center; }
+  .footer-contact { justify-items: center; }
   footer nav { flex-wrap: wrap; justify-content: center; column-gap: 20px; row-gap: 12px; }
 }
 @media (max-width: 580px) {
