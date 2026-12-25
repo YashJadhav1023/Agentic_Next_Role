@@ -63,7 +63,7 @@
         img: "assets/images/screen-search-career.webp",
         title: "Find openings straight on company sites",
         desc: "Enter specific company websites or let NextRole scan employers from your contacts to catch direct roles early.",
-        auto: "Reads open listings reliably — even when pages load dynamically — without losing momentum during a scan.",
+        auto: "Reads open listings reliably, even when pages load dynamically, without losing momentum during a scan.",
         control: "Scanning only discovers jobs; nothing is submitted until you approve it.",
       },
       {
@@ -196,7 +196,7 @@
         label: "Preferences",
         img: "assets/images/screen-ai-keys.webp",
         title: "Flexible smart-assistant options",
-        desc: "Switch preferences or update optional service keys right from Settings — no technical setup or restarts needed.",
+        desc: "Switch preferences or update optional service keys right from Settings, with no technical setup or restarts needed.",
         auto: "Hides saved keys safely and alerts you immediately if anything needs attention.",
         control: "Bring your own optional keys or let your hosted workspace handle the defaults.",
       },

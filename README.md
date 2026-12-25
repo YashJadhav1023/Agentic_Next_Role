@@ -1,6 +1,6 @@
 # NextRole
 
-Public website for **NextRole** — a hosted job-search assistant paired with an Android app.
+Public website for **NextRole**: a hosted job-search assistant paired with an Android app.
 
 - **Live website:** https://yashjadhav1023.github.io/Agentic_Next_Role/
 - **Download Android app (APK):** https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk

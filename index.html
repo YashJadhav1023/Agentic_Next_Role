@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NextRole — Your job search, handled while you stay in charge</title>
-  <meta name="description" content="NextRole is a hosted job-search assistant with a companion Android app. Discover matching roles from your resume, prepare and submit verified applications, track recruiter outreach, and pause whenever your input is needed.">
-  <meta property="og:title" content="NextRole — Your job search, handled">
-  <meta property="og:description" content="We host your private NextRole workspace for you. Download the Android app, upload your resume, and stay in control of every application.">
+  <title>NextRole: Your job search, handled for you</title>
+  <meta name="description" content="NextRole is a hosted job search assistant paired with an Android app. Discover matching roles from your resume, review sensitive questions on your phone, and track confirmed applications.">
+  <meta property="og:title" content="NextRole: Your job search, handled for you">
+  <meta property="og:description" content="We host your private NextRole workspace. Download the Android app from the web, upload your resume, and stay in charge of every application.">
   <meta property="og:image" content="assets/images/demo-poster.webp">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -21,7 +21,7 @@
   <header class="site-header" id="site-header">
     <div class="container nav-row">
       <a class="brand" href="#top" aria-label="NextRole home">
-        <img src="assets/images/nextrole-icon.png" alt="" width="34" height="34">
+        <img src="assets/images/nextrole-icon.png" alt="" width="32" height="32">
         <span>NextRole</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
@@ -32,7 +32,6 @@
         <a href="#tour">App tour</a>
         <a href="#how">How it works</a>
         <a href="#safety">Safety</a>
-        <a href="#download">Get started</a>
         <a class="nav-cta" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download app</a>
       </nav>
     </div>
@@ -43,24 +42,21 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Your job search, handled — while you stay in charge.</h1>
-          <p class="hero-lead">
-            We run your private NextRole workspace for you and pair it with an easy Android app. Upload your resume once, let NextRole find matching roles and prepare applications around the clock, and review anything sensitive right from your phone.
-          </p>
+          <h1>Your job search, handled for you.</h1>
+          <p class="hero-lead">We host your private workspace. You review every sensitive step on Android.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download Android app</a>
-            <a class="btn btn-secondary" href="#demo">Watch demo with sound</a>
+            <a class="btn btn-secondary" href="#demo">Watch narrated demo</a>
           </div>
-          <p class="hero-note">Hosted for you · Preview mode by default · Direct web download for Android</p>
+          <p class="hero-note">Hosted for you. Preview mode is on by default.</p>
         </div>
 
-        <div class="hero-visual" aria-label="NextRole Android app Home screen">
-          <div class="phone-frame phone-hero">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="assets/images/screen-home.webp" alt="NextRole Home screen showing daily application progress, active resume, saved answers, and pending questions" width="720" height="1600">
+        <figure class="hero-visual">
+          <div class="shot-frame shot-hero">
+            <img src="assets/images/screen-home.webp" alt="NextRole Android Home screen showing daily progress, active resume, saved answers, and pending questions" width="720" height="1600" fetchpriority="high">
           </div>
-          <p class="visual-caption">Home screen snapshot from the Android app. Nothing is sent or submitted until you turn live mode on.</p>
-        </div>
+          <figcaption class="visual-caption">Home screen from the Android app before live sends are enabled.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -68,46 +64,46 @@
     <section class="band-dark" id="demo">
       <div class="container">
         <div class="section-head head-light">
-          <h2>Watch how NextRole works in 85 seconds.</h2>
-          <p>Turn your sound on for this narrated walkthrough across seven real Android screens — from finding matching jobs to checking confirmed results. Click any chapter to jump right there.</p>
+          <h2>Watch the walkthrough with sound.</h2>
+          <p>Eighty-five seconds across seven real Android screens. Select any chapter below to jump directly to that moment.</p>
         </div>
 
         <div class="demo-layout">
           <div class="video-stage">
             <video id="demo-video" controls playsinline preload="metadata" poster="assets/images/demo-poster.webp" width="1280" height="720" aria-label="NextRole 85-second narrated Android walkthrough video">
               <source src="assets/video/nextrole-demo.mp4" type="video/mp4">
-              Your browser does not support MP4 video. Explore every screen in the interactive app tour below.
+              Your browser does not support MP4 video. Browse every screen in the interactive tour below.
             </video>
           </div>
 
           <div class="chapter-list" role="group" aria-label="Video chapters">
             <button class="chapter-btn active" type="button" data-time="0">
-              <span class="ch-title">Autopilot home</span>
-              <span class="ch-meta">0:00 · Daily counts and pending questions</span>
+              <span class="ch-head"><span class="ch-title">Autopilot home</span><span class="ch-time">0:00</span></span>
+              <span class="ch-meta">Daily counts and pending questions</span>
             </button>
             <button class="chapter-btn" type="button" data-time="13.98">
-              <span class="ch-title">Job board search</span>
-              <span class="ch-meta">0:14 · Five major boards in one run</span>
+              <span class="ch-head"><span class="ch-title">Job board search</span><span class="ch-time">0:14</span></span>
+              <span class="ch-meta">Five major boards in one run</span>
             </button>
             <button class="chapter-btn" type="button" data-time="26.28">
-              <span class="ch-title">Career pages</span>
-              <span class="ch-meta">0:26 · Direct employer roles without noise</span>
+              <span class="ch-head"><span class="ch-title">Career pages</span><span class="ch-time">0:26</span></span>
+              <span class="ch-meta">Direct employer roles without noise</span>
             </button>
             <button class="chapter-btn" type="button" data-time="37.71">
-              <span class="ch-title">Answer once</span>
-              <span class="ch-meta">0:38 · Save answers safely for future forms</span>
+              <span class="ch-head"><span class="ch-title">Answer once</span><span class="ch-time">0:38</span></span>
+              <span class="ch-meta">Save answers for matching forms</span>
             </button>
             <button class="chapter-btn" type="button" data-time="51.02">
-              <span class="ch-title">Verified applied</span>
-              <span class="ch-meta">0:51 · Counts only real confirmations</span>
+              <span class="ch-head"><span class="ch-title">Verified applied</span><span class="ch-time">0:51</span></span>
+              <span class="ch-meta">Counts only real confirmations</span>
             </button>
             <button class="chapter-btn" type="button" data-time="63.37">
-              <span class="ch-title">Schedules &amp; control</span>
-              <span class="ch-meta">1:03 · Daily limits and instant pause</span>
+              <span class="ch-head"><span class="ch-title">Schedules and limits</span><span class="ch-time">1:03</span></span>
+              <span class="ch-meta">Daily caps and instant pause</span>
             </button>
             <button class="chapter-btn" type="button" data-time="72.57">
-              <span class="ch-title">Progress report</span>
-              <span class="ch-meta">1:13 · Emails, applies, and weekly activity</span>
+              <span class="ch-head"><span class="ch-title">Progress report</span><span class="ch-time">1:13</span></span>
+              <span class="ch-meta">Emails, applies, and weekly trend</span>
             </button>
           </div>
         </div>
@@ -119,36 +115,35 @@
       <div class="container">
         <div class="section-head">
           <h2>Every screen in the Android app.</h2>
-          <p>Browse real screenshots across discovery, review, scheduling, and reports. Personal details, contact emails, and workspace links are blurred for privacy.</p>
+          <p>Browse real screenshots across search, review, schedules, and reports. Personal emails and workspace links are blurred.</p>
         </div>
 
         <div class="tour-tabs" role="tablist" aria-label="App workflows">
           <button class="tour-tab active" role="tab" aria-selected="true" data-group="discover" type="button">Find jobs</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="pipeline" type="button">Review &amp; apply</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="control" type="button">Schedules &amp; memory</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="settings" type="button">Reports &amp; settings</button>
+          <button class="tour-tab" role="tab" aria-selected="false" data-group="pipeline" type="button">Review and apply</button>
+          <button class="tour-tab" role="tab" aria-selected="false" data-group="control" type="button">Schedules and memory</button>
+          <button class="tour-tab" role="tab" aria-selected="false" data-group="settings" type="button">Reports and settings</button>
         </div>
 
         <div class="tour-stage">
           <div class="tour-phone-col">
-            <div class="phone-frame phone-tour">
-              <div class="phone-notch" aria-hidden="true"></div>
-              <img id="tour-image" src="assets/images/screen-search-boards.webp" alt="Search across major job boards" width="720" height="1600">
+            <div class="shot-frame shot-tour">
+              <img id="tour-image" src="assets/images/screen-search-boards.webp" alt="Search five major job boards together" width="720" height="1600">
             </div>
           </div>
 
           <div class="tour-detail-col">
             <h3 id="tour-title">Search five major job boards together</h3>
-            <p id="tour-desc" class="tour-desc">Pick any city or Remote and scan LinkedIn, Indeed, Naukri, Google Jobs, and Glassdoor in a single pass tailored to your resume.</p>
+            <p id="tour-desc" class="tour-desc">Pick any city or Remote and scan LinkedIn, Indeed, Naukri, Google Jobs, and Glassdoor in one pass tailored to your resume.</p>
 
             <dl class="tour-facts">
               <div>
                 <dt>Handles for you</dt>
-                <dd id="tour-auto">Filters out unrelated titles, removes duplicate listings, and ranks every match against your uploaded resume.</dd>
+                <dd id="tour-auto">Filters out unrelated titles, removes duplicates, and ranks matches against your resume.</dd>
               </div>
               <div>
                 <dt>Stays in your control</dt>
-                <dd id="tour-control">Starts in preview mode so you can inspect results and choose which boards to include.</dd>
+                <dd id="tour-control">Starts in preview mode so you pick which boards run and review results first.</dd>
               </div>
             </dl>
 
@@ -163,36 +158,41 @@
       </div>
     </section>
 
-    <!-- 4. How it works (5 steps, plain customer story) -->
+    <!-- 4. Five-step workflow (open typographic ledger, no card repetition) -->
     <section class="band-tint" id="how">
       <div class="container">
         <div class="section-head">
-          <h2>From your resume to confirmed applications — step by step.</h2>
-          <p>NextRole keeps a clear record of every role it touches, so you never apply twice or wonder whether something actually went through.</p>
+          <h2>From resume to confirmed application.</h2>
+          <p>NextRole records every role it touches so you never apply twice or wonder what went through.</p>
         </div>
 
-        <div class="pipeline-strip" role="list" aria-label="How NextRole works">
-          <article class="pipe-step" role="listitem">
-            <h3>1. Upload your resume</h3>
-            <p>Share your resume PDF, preferred titles, cities or Remote preference, and daily limits. NextRole builds your search profile automatically.</p>
-          </article>
-          <article class="pipe-step" role="listitem">
-            <h3>2. Discover openings</h3>
-            <p>NextRole scans major job boards, direct company career pages, and recent recruiter hiring posts to collect fresh opportunities and contact leads.</p>
-          </article>
-          <article class="pipe-step" role="listitem">
-            <h3>3. Score and dedupe</h3>
-            <p>Low-fit titles, out-of-area onsite roles, and repeated copies of the same vacancy are filtered out before anything reaches your queue.</p>
-          </article>
-          <article class="pipe-step" role="listitem">
-            <h3>4. Pause when needed</h3>
-            <p>Whenever a form asks a new screening question, login, or security check, NextRole alerts your phone instead of guessing.</p>
-          </article>
-          <article class="pipe-step" role="listitem">
-            <h3>5. Confirm every apply</h3>
-            <p>An application counts as Applied only after the employer page shows a clear confirmation message. Anything uncertain waits in Needs Review.</p>
-          </article>
-        </div>
+        <ol class="step-ledger" aria-label="How NextRole works">
+          <li>
+            <span class="step-num">01</span>
+            <h3>Upload your resume</h3>
+            <p>Set target roles, preferred cities or Remote, and daily limits once.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Discover openings</h3>
+            <p>Scan job boards, company career pages, and recruiter hiring posts continuously.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Filter and dedupe</h3>
+            <p>Low-fit roles, out-of-area onsite jobs, and repeated listings drop out early.</p>
+          </li>
+          <li>
+            <span class="step-num">04</span>
+            <h3>Pause when needed</h3>
+            <p>Unknown questions, logins, and security checks alert your phone before continuing.</p>
+          </li>
+          <li>
+            <span class="step-num">05</span>
+            <h3>Confirm every apply</h3>
+            <p>A role moves to Applied only after an explicit employer confirmation appears.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -201,61 +201,59 @@
       <div class="container">
         <div class="section-head">
           <h2>Automation stops where your judgment starts.</h2>
-          <p>NextRole never tries to bypass security checks, never guesses on legal or salary questions, and gives you an instant pause button at any time.</p>
+          <p>NextRole never bypasses security checks and never guesses on legal, visa, or salary questions.</p>
         </div>
 
         <div class="safety-grid">
-          <div class="safety-copy">
-            <ul class="safety-points">
-              <li>
-                <strong>Preview mode by default</strong>
-                <span>Every search, application, and email outreach workflow previews what it plans to do. Live submissions only run when you explicitly turn them on.</span>
-              </li>
-              <li>
-                <strong>Answer once, reuse carefully</strong>
-                <span>When an employer asks something new, you get a prompt with the exact wording. Approved answers save neatly for matching questions — while sensitive company- or location-specific answers stay scoped safely.</span>
-              </li>
-              <li>
-                <strong>Quick handoff for logins &amp; checks</strong>
-                <span>If a site asks you to sign in or complete a human verification step, NextRole pauses and lets you finish it quickly from your phone before picking right back up.</span>
-              </li>
-              <li>
-                <strong>Daily limits, cooldowns &amp; instant stop</strong>
-                <span>Set caps on daily applications and emails, prevent repeat outreach to the same company for 60 days, and pause everything in one tap from the Home screen.</span>
-              </li>
-              <li>
-                <strong>Dedicated private workspace</strong>
-                <span>Your resume, saved answers, and connected accounts stay isolated in your own hosted workspace — never shared with other job seekers.</span>
-              </li>
-            </ul>
-          </div>
+          <ul class="safety-points">
+            <li>
+              <strong>Preview mode by default</strong>
+              <span>Every workflow previews planned actions until you switch live submissions on.</span>
+            </li>
+            <li>
+              <strong>Answer once, reuse carefully</strong>
+              <span>New screening questions pause with exact wording. Sensitive answers stay scoped safely to the right employer and location.</span>
+            </li>
+            <li>
+              <strong>Quick phone handoff</strong>
+              <span>Logins and human checks pause neatly so you finish them on your phone, then NextRole resumes.</span>
+            </li>
+            <li>
+              <strong>Limits, cooldowns, and instant pause</strong>
+              <span>Daily caps, a 60-day company email cooldown, and a one-tap pause switch protect your accounts.</span>
+            </li>
+            <li>
+              <strong>Private hosted workspace</strong>
+              <span>Your resume, saved answers, and connected accounts stay isolated for you alone.</span>
+            </li>
+          </ul>
 
           <div class="safety-visuals">
             <figure class="shot-card">
-              <img src="assets/images/screen-menu-memory.webp" alt="Menu and Memory screen showing saved form answers and safety limits" width="720" height="1600">
-              <figcaption>Saved form answers, resume controls, and safety settings.</figcaption>
+              <img src="assets/images/screen-menu-memory.webp" alt="Menu and Memory screen showing saved form answers and safety settings" width="720" height="1600" loading="lazy">
+              <figcaption>Saved form answers and daily safety settings.</figcaption>
             </figure>
             <figure class="shot-card">
-              <img src="assets/images/screen-phone-alerts.webp" alt="Phone alerts screen showing notification options" width="720" height="1600">
-              <figcaption>Instant phone alerts whenever NextRole needs your input.</figcaption>
+              <img src="assets/images/screen-phone-alerts.webp" alt="Phone alerts screen showing notification options" width="720" height="1600" loading="lazy">
+              <figcaption>Phone alerts whenever your input is needed.</figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Honest Snapshot & Platform Coverage -->
+    <!-- 6. Sample Report Snapshot & Platform Coverage -->
     <section class="band-tint" id="results">
       <div class="container">
         <div class="section-head">
-          <h2>Real activity, honest counts, and zero risky shortcuts.</h2>
-          <p>Sample counts below come directly from a real QA Progress Report screenshot rather than mock numbers. Your results will depend on your role, market, and preferences.</p>
+          <h2>Real activity and honest counts.</h2>
+          <p>Sample numbers come from the Android QA report screenshot. Your results depend on your role, market, and limits.</p>
         </div>
 
         <div class="evidence-grid">
           <div class="chart-box">
             <h3>Progress report snapshot</h3>
-            <p class="panel-note">Sample numbers from the captured Android QA report.</p>
+            <p class="panel-note">Sample counts captured from the Android QA report.</p>
             <svg class="bar-chart" viewBox="0 0 560 270" role="img" aria-label="Bar chart showing 848 jobs found, 319 HR contacts, 87 saved answers, 54 emails sent, and 12 confirmed applications">
               <g class="grid-lines">
                 <line x1="150" y1="22" x2="520" y2="22" />
@@ -263,41 +261,41 @@
               </g>
               <g class="bar-row">
                 <text x="138" y="48" text-anchor="end">Jobs found</text>
-                <rect x="150" y="32" width="330" height="24" rx="6" fill="#1D63F0" />
+                <rect class="bar-primary" x="150" y="32" width="330" height="24" rx="6" />
                 <text x="488" y="49" class="bar-val">848</text>
               </g>
               <g class="bar-row">
                 <text x="138" y="92" text-anchor="end">HR contacts</text>
-                <rect x="150" y="76" width="124" height="24" rx="6" fill="#3B82F6" />
+                <rect class="bar-secondary" x="150" y="76" width="124" height="24" rx="6" />
                 <text x="282" y="93" class="bar-val">319</text>
               </g>
               <g class="bar-row">
                 <text x="138" y="136" text-anchor="end">Saved answers</text>
-                <rect x="150" y="120" width="34" height="24" rx="6" fill="#475569" />
+                <rect class="bar-slate" x="150" y="120" width="34" height="24" rx="6" />
                 <text x="192" y="137" class="bar-val">87</text>
               </g>
               <g class="bar-row">
                 <text x="138" y="180" text-anchor="end">Emails sent</text>
-                <rect x="150" y="164" width="21" height="24" rx="6" fill="#0F766E" />
+                <rect class="bar-teal" x="150" y="164" width="21" height="24" rx="6" />
                 <text x="179" y="181" class="bar-val">54</text>
               </g>
               <g class="bar-row">
                 <text x="138" y="224" text-anchor="end">Confirmed applies</text>
-                <rect x="150" y="208" width="8" height="24" rx="6" fill="#0B8A5A" />
+                <rect class="bar-green" x="150" y="208" width="8" height="24" rx="6" />
                 <text x="166" y="225" class="bar-val">12</text>
               </g>
             </svg>
-            <p class="chart-foot">Why confirmed applies are smaller than jobs found: NextRole filters for relevance and only counts submissions that display an explicit confirmation screen.</p>
+            <p class="chart-foot">Confirmed applies are lower because NextRole filters strictly and requires explicit portal confirmation.</p>
           </div>
 
           <div class="limits-box">
             <h3>Where NextRole helps</h3>
-            <p class="panel-note">Some job sites prefer direct phone interaction. NextRole routes each platform the safest way.</p>
+            <p class="panel-note">Each platform uses the safest route so your accounts stay protected.</p>
             <table class="limits-table">
               <thead>
                 <tr>
                   <th scope="col">Platform</th>
-                  <th scope="col">Finding jobs</th>
+                  <th scope="col">Discovery</th>
                   <th scope="col">Applying</th>
                 </tr>
               </thead>
@@ -305,32 +303,32 @@
                 <tr>
                   <td>Company career sites</td>
                   <td>Direct site scan</td>
-                  <td>Automated with pause-on-question</td>
+                  <td>Automated with pause</td>
                 </tr>
                 <tr>
                   <td>LinkedIn</td>
-                  <td>Job listings &amp; hiring posts</td>
-                  <td>Easy Apply with review controls</td>
+                  <td>Listings and hiring posts</td>
+                  <td>Easy Apply with review</td>
                 </tr>
                 <tr>
                   <td>Indeed</td>
                   <td>Open role discovery</td>
-                  <td>Direct employer site or quick phone finish</td>
+                  <td>Direct site or phone finish</td>
                 </tr>
                 <tr>
                   <td>Naukri</td>
-                  <td>Listings &amp; alert link review</td>
-                  <td>One-tap finish on your phone</td>
+                  <td>Listings and alert links</td>
+                  <td>One-tap phone finish</td>
                 </tr>
                 <tr>
                   <td>Google Forms</td>
-                  <td>Links from posts &amp; emails</td>
-                  <td>Quick finish signed in on your phone</td>
+                  <td>Posts and email links</td>
+                  <td>Signed-in phone finish</td>
                 </tr>
                 <tr>
                   <td>Recruiter email</td>
                   <td>Published HR contacts</td>
-                  <td>Sent from your connected email</td>
+                  <td>From your linked email</td>
                 </tr>
               </tbody>
             </table>
@@ -342,35 +340,30 @@
     <!-- 7. Hosted Onboarding & Web Download -->
     <section class="band-dark band-final" id="download">
       <div class="container final-grid">
-        <div>
-          <h2>Get the Android app straight from the web.</h2>
-          <p class="final-lead">
-            No servers to set up, no software to install on a laptop, and no technical configuration. We deploy and manage your private NextRole workspace for you — you just install the app and connect.
-          </p>
+        <div class="final-copy">
+          <h2>Download the app from the web.</h2>
+          <p class="final-lead">No servers to set up and no technical setup. We host your private workspace so you just install the Android app and sign in.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download Android app (APK)</a>
-            <a class="btn btn-outline-light" href="#demo">Watch narrated demo</a>
+            <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download APK</a>
+            <a class="btn btn-outline-light" href="#demo">Watch demo</a>
           </div>
-          <p class="hero-note hero-note-light">Android APK · Direct download · Future updates notify you inside the app.</p>
+          <p class="hero-note-light">Direct Android download. In-app prompts notify you when updates arrive.</p>
         </div>
 
-        <div class="code-panel onboarding-panel">
-          <h3>Three simple steps to start</h3>
-          <ol class="setup-steps setup-steps-clean">
-            <li>
-              <strong>1. We set up your workspace</strong>
-              <span>Your dedicated NextRole workspace is hosted and maintained for you behind a private connection.</span>
-            </li>
-            <li>
-              <strong>2. Download &amp; install the app</strong>
-              <span>Tap <em>Download Android app</em> right here on your phone. Android asks once to confirm installation.</span>
-            </li>
-            <li>
-              <strong>3. Upload your resume &amp; preview</strong>
-              <span>Sign in with the details we share, upload your resume, and run a preview cycle before turning on live sends.</span>
-            </li>
-          </ol>
-        </div>
+        <ol class="onboarding-panel" aria-label="Three steps to start">
+          <li>
+            <strong>We set up your workspace</strong>
+            <span>Your private NextRole workspace is hosted and maintained for you.</span>
+          </li>
+          <li>
+            <strong>Install the Android app</strong>
+            <span>Download directly from this page and confirm installation once on Android.</span>
+          </li>
+          <li>
+            <strong>Upload your resume and preview</strong>
+            <span>Connect with your workspace details and preview before turning live sends on.</span>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
