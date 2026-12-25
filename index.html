@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NextRole — Self-hosted job-search agent and Android app</title>
-  <meta name="description" content="NextRole runs on your own Linux server and Android phone to discover matching jobs, fill employer forms, send recruiter emails, and ask you before anything sensitive.">
-  <meta property="og:title" content="NextRole — Self-hosted job-search agent">
-  <meta property="og:description" content="Discover roles across boards and career sites, apply through verified routes, and stay in control from your Android phone.">
+  <title>NextRole — Your job search, handled while you stay in charge</title>
+  <meta name="description" content="NextRole is a hosted job-search assistant with a companion Android app. Discover matching roles from your resume, prepare and submit verified applications, track recruiter outreach, and pause whenever your input is needed.">
+  <meta property="og:title" content="NextRole — Your job search, handled">
+  <meta property="og:description" content="We host your private NextRole workspace for you. Download the Android app, upload your resume, and stay in control of every application.">
   <meta property="og:image" content="assets/images/demo-poster.webp">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -29,55 +29,54 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="#demo">Demo</a>
-        <a href="#tour">Screens</a>
-        <a href="#pipeline">How it works</a>
-        <a href="#engine">Engine</a>
+        <a href="#tour">App tour</a>
+        <a href="#how">How it works</a>
         <a href="#safety">Safety</a>
-        <a href="#setup">Self-host</a>
-        <a class="nav-cta" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/tag/latest" target="_blank" rel="noopener">Download APK</a>
+        <a href="#download">Get started</a>
+        <a class="nav-cta" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download app</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- 1. Opening -->
+    <!-- 1. Hero -->
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Your job search runs on your own server.</h1>
+          <h1>Your job search, handled — while you stay in charge.</h1>
           <p class="hero-lead">
-            NextRole pairs a self-hosted backend with an Android app. It searches job boards and career sites from your resume, fills verified employer forms, tracks recruiter email outreach, and pauses to ask you before touching logins, security checks, or unknown questions.
+            We run your private NextRole workspace for you and pair it with an easy Android app. Upload your resume once, let NextRole find matching roles and prepare applications around the clock, and review anything sensitive right from your phone.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#demo">Watch walkthrough</a>
-            <a class="btn btn-secondary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/tag/latest" target="_blank" rel="noopener">Download Android APK</a>
+            <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download Android app</a>
+            <a class="btn btn-secondary" href="#demo">Watch demo with sound</a>
           </div>
-          <p class="hero-note">Open source · Dry-run by default · Engine snapshot <code>a05eb0e97f06</code></p>
+          <p class="hero-note">Hosted for you · Preview mode by default · Direct web download for Android</p>
         </div>
 
         <div class="hero-visual" aria-label="NextRole Android app Home screen">
           <div class="phone-frame phone-hero">
             <div class="phone-notch" aria-hidden="true"></div>
-            <img src="assets/images/screen-home.webp" alt="NextRole Home screen showing Autopilot status, daily counts, resume setup, and pending questions" width="720" height="1600">
+            <img src="assets/images/screen-home.webp" alt="NextRole Home screen showing daily application progress, active resume, saved answers, and pending questions" width="720" height="1600">
           </div>
-          <p class="visual-caption">Home screen from an Android QA snapshot. Live sends remain off until you confirm them.</p>
+          <p class="visual-caption">Home screen snapshot from the Android app. Nothing is sent or submitted until you turn live mode on.</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. Video Walkthrough (dark full-width chapter) -->
+    <!-- 2. Narrated Video Walkthrough -->
     <section class="band-dark" id="demo">
       <div class="container">
         <div class="section-head head-light">
-          <h2>See the app from first search to verified report.</h2>
-          <p>This 26-second recording steps through seven real NextRole Android screens captured during QA testing. Use the chapters below to jump straight to any screen.</p>
+          <h2>Watch how NextRole works in 85 seconds.</h2>
+          <p>Turn your sound on for this narrated walkthrough across seven real Android screens — from finding matching jobs to checking confirmed results. Click any chapter to jump right there.</p>
         </div>
 
         <div class="demo-layout">
           <div class="video-stage">
-            <video id="demo-video" controls muted loop playsinline preload="metadata" poster="assets/images/demo-poster.webp" width="1280" height="720" aria-label="NextRole 26-second Android walkthrough demo">
-              <source src="assets/video/nextrole-demo.webm" type="video/webm">
-              Your browser does not support WebM video. Browse every screen in the interactive tour below.
+            <video id="demo-video" controls playsinline preload="metadata" poster="assets/images/demo-poster.webp" width="1280" height="720" aria-label="NextRole 85-second narrated Android walkthrough video">
+              <source src="assets/video/nextrole-demo.mp4" type="video/mp4">
+              Your browser does not support MP4 video. Explore every screen in the interactive app tour below.
             </video>
           </div>
 
@@ -86,70 +85,70 @@
               <span class="ch-title">Autopilot home</span>
               <span class="ch-meta">0:00 · Daily counts and pending questions</span>
             </button>
-            <button class="chapter-btn" type="button" data-time="4.8">
-              <span class="ch-title">Multi-board search</span>
-              <span class="ch-meta">0:05 · LinkedIn, Indeed, Naukri, Google, Glassdoor</span>
+            <button class="chapter-btn" type="button" data-time="13.98">
+              <span class="ch-title">Job board search</span>
+              <span class="ch-meta">0:14 · Five major boards in one run</span>
             </button>
-            <button class="chapter-btn" type="button" data-time="8.2">
-              <span class="ch-title">Career page scan</span>
-              <span class="ch-meta">0:08 · Direct company career site discovery</span>
+            <button class="chapter-btn" type="button" data-time="26.28">
+              <span class="ch-title">Career pages</span>
+              <span class="ch-meta">0:26 · Direct employer roles without noise</span>
             </button>
-            <button class="chapter-btn" type="button" data-time="11.6">
+            <button class="chapter-btn" type="button" data-time="37.71">
               <span class="ch-title">Answer once</span>
-              <span class="ch-meta">0:12 · Save form answers for future applications</span>
+              <span class="ch-meta">0:38 · Save answers safely for future forms</span>
             </button>
-            <button class="chapter-btn" type="button" data-time="15.2">
+            <button class="chapter-btn" type="button" data-time="51.02">
               <span class="ch-title">Verified applied</span>
-              <span class="ch-meta">0:15 · Counts only after new portal confirmation</span>
+              <span class="ch-meta">0:51 · Counts only real confirmations</span>
             </button>
-            <button class="chapter-btn" type="button" data-time="18.6">
-              <span class="ch-title">Schedule engine</span>
-              <span class="ch-meta">0:19 · Parallel alarms and instant stop switch</span>
+            <button class="chapter-btn" type="button" data-time="63.37">
+              <span class="ch-title">Schedules &amp; control</span>
+              <span class="ch-meta">1:03 · Daily limits and instant pause</span>
             </button>
-            <button class="chapter-btn" type="button" data-time="22.0">
+            <button class="chapter-btn" type="button" data-time="72.57">
               <span class="ch-title">Progress report</span>
-              <span class="ch-meta">0:22 · Emails, confirmed applies, and 7-day chart</span>
+              <span class="ch-meta">1:13 · Emails, applies, and weekly activity</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Interactive App Tour (all 19 screenshots!) -->
+    <!-- 3. Interactive App Tour (all 19 real screenshots) -->
     <section class="band-light" id="tour">
       <div class="container">
         <div class="section-head">
           <h2>Every screen in the Android app.</h2>
-          <p>Switch workflows to inspect real screenshots across search, pipeline triage, safety controls, reporting, and server settings. Third-party emails, personal Gmail, and live server addresses are blurred for public display.</p>
+          <p>Browse real screenshots across discovery, review, scheduling, and reports. Personal details, contact emails, and workspace links are blurred for privacy.</p>
         </div>
 
         <div class="tour-tabs" role="tablist" aria-label="App workflows">
-          <button class="tour-tab active" role="tab" aria-selected="true" data-group="discover" type="button">Discover</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="pipeline" type="button">Pipeline &amp; Review</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="control" type="button">Runs &amp; Memory</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="settings" type="button">Reports &amp; Settings</button>
+          <button class="tour-tab active" role="tab" aria-selected="true" data-group="discover" type="button">Find jobs</button>
+          <button class="tour-tab" role="tab" aria-selected="false" data-group="pipeline" type="button">Review &amp; apply</button>
+          <button class="tour-tab" role="tab" aria-selected="false" data-group="control" type="button">Schedules &amp; memory</button>
+          <button class="tour-tab" role="tab" aria-selected="false" data-group="settings" type="button">Reports &amp; settings</button>
         </div>
 
         <div class="tour-stage">
           <div class="tour-phone-col">
             <div class="phone-frame phone-tour">
               <div class="phone-notch" aria-hidden="true"></div>
-              <img id="tour-image" src="assets/images/screen-search-boards.webp" alt="Search & Discover Boards screen" width="720" height="1600">
+              <img id="tour-image" src="assets/images/screen-search-boards.webp" alt="Search across major job boards" width="720" height="1600">
             </div>
           </div>
 
           <div class="tour-detail-col">
-            <h3 id="tour-title">Search across five job boards</h3>
-            <p id="tour-desc" class="tour-desc">Choose any city or Remote and search LinkedIn, Indeed, Naukri, Google Jobs, and Glassdoor in one run through python-jobspy with no login required.</p>
+            <h3 id="tour-title">Search five major job boards together</h3>
+            <p id="tour-desc" class="tour-desc">Pick any city or Remote and scan LinkedIn, Indeed, Naukri, Google Jobs, and Glassdoor in a single pass tailored to your resume.</p>
 
             <dl class="tour-facts">
               <div>
-                <dt>Runs automatically</dt>
-                <dd id="tour-auto">Rotates keyword and city pairs, filters out unwanted titles, deduplicates links, and scores matches against your uploaded resume.</dd>
+                <dt>Handles for you</dt>
+                <dd id="tour-auto">Filters out unrelated titles, removes duplicate listings, and ranks every match against your uploaded resume.</dd>
               </div>
               <div>
                 <dt>Stays in your control</dt>
-                <dd id="tour-control">Runs in preview mode by default. You pick which boards to include and review results before applying.</dd>
+                <dd id="tour-control">Starts in preview mode so you can inspect results and choose which boards to include.</dd>
               </div>
             </dl>
 
@@ -164,143 +163,99 @@
       </div>
     </section>
 
-    <!-- 4. Pipeline Flow -->
-    <section class="band-tint" id="pipeline">
+    <!-- 4. How it works (5 steps, plain customer story) -->
+    <section class="band-tint" id="how">
       <div class="container">
         <div class="section-head">
-          <h2>How one posting moves from discovery to verified confirmation.</h2>
-          <p>Every step keeps evidence in SQLite so the same job is never applied to twice and uncertain submissions never trigger duplicate outreach.</p>
+          <h2>From your resume to confirmed applications — step by step.</h2>
+          <p>NextRole keeps a clear record of every role it touches, so you never apply twice or wonder whether something actually went through.</p>
         </div>
 
-        <div class="pipeline-strip" role="list" aria-label="Application pipeline stages">
+        <div class="pipeline-strip" role="list" aria-label="How NextRole works">
           <article class="pipe-step" role="listitem">
-            <h3>Find openings</h3>
-            <p>JobSpy collects postings from five boards. DuckDuckGo (<code>ddgs</code>), hiring-post scans, and company career scans add direct employer links and published HR addresses.</p>
+            <h3>1. Upload your resume</h3>
+            <p>Share your resume PDF, preferred titles, cities or Remote preference, and daily limits. NextRole builds your search profile automatically.</p>
           </article>
           <article class="pipe-step" role="listitem">
-            <h3>Score and dedupe</h3>
-            <p>Your resume PDF sets target skills. Title include/exclude rules, location checks, and vacancy-copy deduplication remove irrelevant or repeated listings.</p>
+            <h3>2. Discover openings</h3>
+            <p>NextRole scans major job boards, direct company career pages, and recent recruiter hiring posts to collect fresh opportunities and contact leads.</p>
           </article>
           <article class="pipe-step" role="listitem">
-            <h3>Pick the right lane</h3>
-            <p>Light pages run through Obscura over loopback CDP. Complex ATS portals go straight to on-demand headless Chromium. Blocked boards hand off to your phone.</p>
+            <h3>3. Score and dedupe</h3>
+            <p>Low-fit titles, out-of-area onsite roles, and repeated copies of the same vacancy are filtered out before anything reaches your queue.</p>
           </article>
           <article class="pipe-step" role="listitem">
-            <h3>Ask before guessing</h3>
-            <p>Missing facts, work eligibility, privacy consents, or security checks pause the run and send a phone alert instead of inventing an answer.</p>
+            <h3>4. Pause when needed</h3>
+            <p>Whenever a form asks a new screening question, login, or security check, NextRole alerts your phone instead of guessing.</p>
           </article>
           <article class="pipe-step" role="listitem">
-            <h3>Require confirmation</h3>
-            <p>A role moves to Applied only after a brand-new confirmation message appears on screen. Ambiguous submissions sit in Needs Review with email outreach halted.</p>
+            <h3>5. Confirm every apply</h3>
+            <p>An application counts as Applied only after the employer page shows a clear confirmation message. Anything uncertain waits in Needs Review.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Career-Page Fallback & Obscura Engine (Interactive!) -->
-    <section class="band-white" id="engine">
-      <div class="container">
-        <div class="split-head">
-          <div>
-            <h2>Built to fit a 3.3 GiB cloud server without stopping when API credits run out.</h2>
-          </div>
-          <p>
-            PR #93 replaced Moli with the standard non-stealth build of Obscura v0.2.9 (Apache-2.0, SHA-256 verified in Docker). Career scanning now falls back automatically instead of aborting your run, and heavy Chromium runs only on demand.
-          </p>
-        </div>
-
-        <div class="engine-grid">
-          <div class="ladder-panel">
-            <h3>Try a failure scenario</h3>
-            <p class="panel-note">See the exact fallback path NextRole takes on the server (commit <code>a05eb0e97f06</code>).</p>
-            <div class="scenario-buttons" role="group" aria-label="Fallback scenarios">
-              <button class="scenario-btn active" type="button" data-scenario="credits">Firecrawl credits exhausted</button>
-              <button class="scenario-btn" type="button" data-scenario="spa">React or Next.js career page</button>
-              <button class="scenario-btn" type="button" data-scenario="workday">Workday or Google Form</button>
-              <button class="scenario-btn" type="button" data-scenario="captcha">Login wall or CAPTCHA</button>
-            </div>
-            <div class="scenario-output" id="scenario-output" aria-live="polite">
-              <div class="route-chain" id="route-chain"></div>
-              <p id="route-explain"></p>
-            </div>
-          </div>
-
-          <div class="spec-panel">
-            <h3>Live VM measurements after PR #93</h3>
-            <p class="panel-note">Measured read-only 5 minutes after deploy on a 2 vCPU, 3.3 GiB RAM cloud VM.</p>
-            <dl class="spec-list">
-              <div><dt>Available RAM</dt><dd>2.7 GiB of 3.3 GiB</dd></div>
-              <div><dt>Backend container</dt><dd>157.4&nbsp;MiB RSS (<code>jobhub</code>)</dd></div>
-              <div><dt>Obscura CDP bind</dt><dd><code>127.0.0.1:9222</code> loopback</dd></div>
-              <div><dt>JS fallback fetch</dt><dd>SSRF-blocking proxy, non-stealth</dd></div>
-              <div><dt>Complex ATS browser</dt><dd><code>chromium-headless-shell</code>, 1&nbsp;slot</dd></div>
-              <div><dt>Scrapy fallback</dt><dd>Optional <code>career_scrapy.py</code></dd></div>
-            </dl>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Human-in-the-Loop & Safety Model -->
-    <section class="band-tint" id="safety">
+    <!-- 5. Safety & Human-in-the-Loop -->
+    <section class="band-white" id="safety">
       <div class="container">
         <div class="section-head">
           <h2>Automation stops where your judgment starts.</h2>
-          <p>NextRole never bypasses CAPTCHAs, never stores your job-board passwords, and never submits unverified guesses on legal, visa, or salary questions.</p>
+          <p>NextRole never tries to bypass security checks, never guesses on legal or salary questions, and gives you an instant pause button at any time.</p>
         </div>
 
         <div class="safety-grid">
           <div class="safety-copy">
             <ul class="safety-points">
               <li>
-                <strong>Dry-run by default</strong>
-                <span>Every applying and email tool previews what it would fill or send. Live submission requires explicit confirmation in your profile and app dialogs.</span>
+                <strong>Preview mode by default</strong>
+                <span>Every search, application, and email outreach workflow previews what it plans to do. Live submissions only run when you explicitly turn them on.</span>
               </li>
               <li>
-                <strong>Answer once, reuse safely</strong>
-                <span>When an employer asks a new screening question, NextRole pings your phone, saves your answer to the memory vault, and reuses it on matching forms.</span>
+                <strong>Answer once, reuse carefully</strong>
+                <span>When an employer asks something new, you get a prompt with the exact wording. Approved answers save neatly for matching questions — while sensitive company- or location-specific answers stay scoped safely.</span>
               </li>
               <li>
-                <strong>In-app Remote View with noVNC fallback</strong>
-                <span>Interactive security checks stream JPEG frames over your authenticated API with input locked until the first frame loads. If a site blocks or stalls past 8 seconds, you can switch straight to noVNC.</span>
+                <strong>Quick handoff for logins &amp; checks</strong>
+                <span>If a site asks you to sign in or complete a human verification step, NextRole pauses and lets you finish it quickly from your phone before picking right back up.</span>
               </li>
               <li>
-                <strong>Rate caps, cooldowns, and instant stop</strong>
-                <span>Daily application and email caps, one cold email per company every 60 days, suppression handling, and a Home screen STOP switch protect your reputation and accounts.</span>
+                <strong>Daily limits, cooldowns &amp; instant stop</strong>
+                <span>Set caps on daily applications and emails, prevent repeat outreach to the same company for 60 days, and pause everything in one tap from the Home screen.</span>
               </li>
               <li>
-                <strong>Key hygiene and cooldown alerts</strong>
-                <span>Secrets are stored write-only with mode 600 and masked in logs. Provider keys (Groq/OpenAI, Firecrawl, Jina) can be swapped right inside Settings without editing server files.</span>
+                <strong>Dedicated private workspace</strong>
+                <span>Your resume, saved answers, and connected accounts stay isolated in your own hosted workspace — never shared with other job seekers.</span>
               </li>
             </ul>
           </div>
 
           <div class="safety-visuals">
             <figure class="shot-card">
-              <img src="assets/images/screen-menu-memory.webp" alt="Menu and Memory screen showing saved form answers and safety guardrails" width="720" height="1600">
-              <figcaption>Saved form answers and live safety guardrails in Menu.</figcaption>
+              <img src="assets/images/screen-menu-memory.webp" alt="Menu and Memory screen showing saved form answers and safety limits" width="720" height="1600">
+              <figcaption>Saved form answers, resume controls, and safety settings.</figcaption>
             </figure>
             <figure class="shot-card">
-              <img src="assets/images/screen-phone-alerts.webp" alt="Phone alerts screen showing ntfy and Telegram alert channels" width="720" height="1600">
-              <figcaption>Push alerts via ntfy, Telegram, and Firebase Cloud Messaging.</figcaption>
+              <img src="assets/images/screen-phone-alerts.webp" alt="Phone alerts screen showing notification options" width="720" height="1600">
+              <figcaption>Instant phone alerts whenever NextRole needs your input.</figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Snapshot Chart & Honest Boundaries -->
-    <section class="band-white" id="evidence">
+    <!-- 6. Honest Snapshot & Platform Coverage -->
+    <section class="band-tint" id="results">
       <div class="container">
         <div class="section-head">
-          <h2>A real snapshot — and what still needs your phone.</h2>
-          <p>Numbers below come directly from the captured QA Progress Report screenshot rather than synthetic demos. Actual outcomes vary by role, market, and your profile.</p>
+          <h2>Real activity, honest counts, and zero risky shortcuts.</h2>
+          <p>Sample counts below come directly from a real QA Progress Report screenshot rather than mock numbers. Your results will depend on your role, market, and preferences.</p>
         </div>
 
         <div class="evidence-grid">
           <div class="chart-box">
             <h3>Progress report snapshot</h3>
-            <p class="panel-note">Sample counts from the Android QA screenshot shown in the tour.</p>
+            <p class="panel-note">Sample numbers from the captured Android QA report.</p>
             <svg class="bar-chart" viewBox="0 0 560 270" role="img" aria-label="Bar chart showing 848 jobs found, 319 HR contacts, 87 saved answers, 54 emails sent, and 12 confirmed applications">
               <g class="grid-lines">
                 <line x1="150" y1="22" x2="520" y2="22" />
@@ -332,50 +287,50 @@
                 <text x="166" y="225" class="bar-val">12</text>
               </g>
             </svg>
-            <p class="chart-foot">Why confirmed applies are lower than jobs found: NextRole only counts explicit portal confirmations and pauses on unknown questions, CAPTCHAs, or datacenter-blocked sites.</p>
+            <p class="chart-foot">Why confirmed applies are smaller than jobs found: NextRole filters for relevance and only counts submissions that display an explicit confirmation screen.</p>
           </div>
 
           <div class="limits-box">
-            <h3>Server vs. phone apply</h3>
-            <p class="panel-note">Datacenter IPs face strict bot walls on some boards. NextRole routes around bans instead of risking your accounts.</p>
+            <h3>Where NextRole helps</h3>
+            <p class="panel-note">Some job sites prefer direct phone interaction. NextRole routes each platform the safest way.</p>
             <table class="limits-table">
               <thead>
                 <tr>
                   <th scope="col">Platform</th>
-                  <th scope="col">Discovery</th>
-                  <th scope="col">Apply lane</th>
+                  <th scope="col">Finding jobs</th>
+                  <th scope="col">Applying</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Company career sites &amp; ATS</td>
-                  <td>Jina, Firecrawl, Obscura, direct</td>
-                  <td>Server automation (Obscura or Chromium)</td>
+                  <td>Company career sites</td>
+                  <td>Direct site scan</td>
+                  <td>Automated with pause-on-question</td>
                 </tr>
                 <tr>
                   <td>LinkedIn</td>
-                  <td>JobSpy + hiring posts scan</td>
-                  <td>Easy Apply via Playwright Chromium</td>
+                  <td>Job listings &amp; hiring posts</td>
+                  <td>Easy Apply with review controls</td>
                 </tr>
                 <tr>
                   <td>Indeed</td>
-                  <td>JobSpy (no login required)</td>
-                  <td>Direct ATS on server; board-only via Phone Apply</td>
+                  <td>Open role discovery</td>
+                  <td>Direct employer site or quick phone finish</td>
                 </tr>
                 <tr>
                   <td>Naukri</td>
-                  <td>JobSpy + alert link review</td>
-                  <td>One-tap Phone Apply on your mobile network</td>
+                  <td>Listings &amp; alert link review</td>
+                  <td>One-tap finish on your phone</td>
                 </tr>
                 <tr>
-                  <td>Google Forms (sign-in gated)</td>
-                  <td>Links from posts and emails</td>
-                  <td>Phone Apply (Google blocks VM sign-in)</td>
+                  <td>Google Forms</td>
+                  <td>Links from posts &amp; emails</td>
+                  <td>Quick finish signed in on your phone</td>
                 </tr>
                 <tr>
-                  <td>Recruiter email outreach</td>
-                  <td><code>ddgs</code>, company sites, posts</td>
-                  <td>Gmail IMAP/SMTP with App Password</td>
+                  <td>Recruiter email</td>
+                  <td>Published HR contacts</td>
+                  <td>Sent from your connected email</td>
                 </tr>
               </tbody>
             </table>
@@ -384,104 +339,37 @@
       </div>
     </section>
 
-    <!-- 8. Architecture Diagram -->
-    <section class="band-tint" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <h2>Simple self-hosted architecture.</h2>
-          <p>Everything runs inside Docker Compose on one small Linux VM. Your Android app connects over HTTPS with a bearer token of at least 32 characters.</p>
-        </div>
-
-        <div class="arch-wrap">
-          <svg class="arch-svg" viewBox="0 0 980 330" role="img" aria-label="NextRole architecture diagram connecting the Flutter Android app through Caddy HTTPS to FastAPI and SQLite, browser automation engines, AI models, and notification channels">
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 8 5 L 0 9 z" fill="#42526B" />
-              </marker>
-            </defs>
-
-            <!-- Client column -->
-            <rect x="20" y="75" width="190" height="175" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="115" y="114" text-anchor="middle" class="a-title">Android App</text>
-            <text x="115" y="138" text-anchor="middle" class="a-sub">Flutter · Riverpod</text>
-            <text x="115" y="168" text-anchor="middle" class="a-item">Home &amp; Autopilot</text>
-            <text x="115" y="191" text-anchor="middle" class="a-item">Search &amp; Pipeline</text>
-            <text x="115" y="214" text-anchor="middle" class="a-item">Remote View &amp; Phone Apply</text>
-
-            <!-- Caddy -->
-            <rect x="260" y="105" width="160" height="115" rx="16" fill="#0B1221" />
-            <text x="340" y="148" text-anchor="middle" class="a-title-light">Caddy TLS</text>
-            <text x="340" y="172" text-anchor="middle" class="a-sub-light">Auto Let's Encrypt</text>
-            <text x="340" y="195" text-anchor="middle" class="a-sub-light">Auth on /browser/*</text>
-
-            <!-- FastAPI Core -->
-            <rect x="470" y="55" width="215" height="215" rx="16" fill="#FFFFFF" stroke="#1D63F0" stroke-width="2" />
-            <text x="577" y="92" text-anchor="middle" class="a-title-blue">FastAPI + MCP</text>
-            <text x="577" y="114" text-anchor="middle" class="a-sub">61 tools · SQLite (hub.db)</text>
-            <text x="577" y="146" text-anchor="middle" class="a-item">Queue &amp; Scheduler (6 slots)</text>
-            <text x="577" y="170" text-anchor="middle" class="a-item">Resume &amp; form_qa Memory</text>
-            <text x="577" y="194" text-anchor="middle" class="a-item">Career Scan &amp; Apply</text>
-            <text x="577" y="218" text-anchor="middle" class="a-item">Secrets (0600) &amp; Cooldowns</text>
-            <text x="577" y="242" text-anchor="middle" class="a-item">Attention &amp; Remote View</text>
-
-            <!-- Right column services -->
-            <rect x="740" y="22" width="220" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="850" y="54" text-anchor="middle" class="a-title-sm">Browser Stack</text>
-            <text x="850" y="75" text-anchor="middle" class="a-item">Obscura v0.2.9 (:9222 loopback)</text>
-            <text x="850" y="94" text-anchor="middle" class="a-item">Chromium + Xvfb / noVNC</text>
-
-            <rect x="740" y="122" width="220" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="850" y="154" text-anchor="middle" class="a-title-sm">AI &amp; Search</text>
-            <text x="850" y="175" text-anchor="middle" class="a-item">Groq / OpenAI / Kiro + Ollama</text>
-            <text x="850" y="194" text-anchor="middle" class="a-item">JobSpy · ddgs · Jina / Firecrawl</text>
-
-            <rect x="740" y="222" width="220" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="850" y="254" text-anchor="middle" class="a-title-sm">Mail &amp; Alerts</text>
-            <text x="850" y="275" text-anchor="middle" class="a-item">Gmail App Password (IMAP/SMTP)</text>
-            <text x="850" y="294" text-anchor="middle" class="a-item">ntfy · Telegram · FCM · WhatsApp*</text>
-
-            <!-- Connectors -->
-            <line x1="210" y1="162" x2="258" y2="162" stroke="#42526B" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)" />
-            <line x1="420" y1="162" x2="468" y2="162" stroke="#42526B" stroke-width="1.8" marker-end="url(#arrow)" />
-            <line x1="685" y1="120" x2="738" y2="64" stroke="#42526B" stroke-width="1.6" marker-end="url(#arrow)" />
-            <line x1="685" y1="164" x2="738" y2="164" stroke="#42526B" stroke-width="1.6" marker-end="url(#arrow)" />
-            <line x1="685" y1="210" x2="738" y2="264" stroke="#42526B" stroke-width="1.6" marker-end="url(#arrow)" />
-          </svg>
-          <p class="arch-note">*Evolution Go WhatsApp container is optional and runs on loopback until you complete license activation and QR pairing.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Self-Host & Download -->
-    <section class="band-dark band-final" id="setup">
+    <!-- 7. Hosted Onboarding & Web Download -->
+    <section class="band-dark band-final" id="download">
       <div class="container final-grid">
         <div>
-          <h2>Run your own copy in three steps.</h2>
+          <h2>Get the Android app straight from the web.</h2>
           <p class="final-lead">
-            Any Linux VM with Docker works. On AWS <code>ap-south-1</code>, a <code>t3.small</code> with 30 GB storage and public IPv4 runs roughly $14–15/month (less while free credits apply), or use a cheaper small VPS.
+            No servers to set up, no software to install on a laptop, and no technical configuration. We deploy and manage your private NextRole workspace for you — you just install the app and connect.
           </p>
-          <ol class="setup-steps">
-            <li>Clone the repository and launch the stack with Docker Compose.</li>
-            <li>Download the signed Android APK from GitHub Releases and connect your server URL plus 32+ character token.</li>
-            <li>Upload your resume PDF, link Gmail with an App Password, and run a preview cycle before turning on live sends.</li>
-          </ol>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/tag/latest" target="_blank" rel="noopener">Download latest APK</a>
-            <a class="btn btn-outline-light" href="https://github.com/YashJadhav1023/Agentic_job_seeker" target="_blank" rel="noopener">View backend repo</a>
+            <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download Android app (APK)</a>
+            <a class="btn btn-outline-light" href="#demo">Watch narrated demo</a>
           </div>
+          <p class="hero-note hero-note-light">Android APK · Direct download · Future updates notify you inside the app.</p>
         </div>
 
-        <div class="code-panel">
-          <div class="code-head">
-            <span>Quick start on any Linux VM</span>
-            <button class="copy-btn" type="button" id="copy-cmd">Copy commands</button>
-          </div>
-          <pre><code id="setup-code">git clone https://github.com/YashJadhav1023/Agentic_job_seeker.git
-cd Agentic_job_seeker/deploy
-./setup.sh your-server.example.com
-docker compose up -d --build
-curl -fsS http://127.0.0.1:8000/health</code></pre>
-          <p class="code-note">Terraform AWS deployment files live in <a href="https://github.com/YashJadhav1023/Agentic_job_seeker_Terraform" target="_blank" rel="noopener">Agentic_job_seeker_Terraform</a>. This website does not collect credentials or send data anywhere.</p>
+        <div class="code-panel onboarding-panel">
+          <h3>Three simple steps to start</h3>
+          <ol class="setup-steps setup-steps-clean">
+            <li>
+              <strong>1. We set up your workspace</strong>
+              <span>Your dedicated NextRole workspace is hosted and maintained for you behind a private connection.</span>
+            </li>
+            <li>
+              <strong>2. Download &amp; install the app</strong>
+              <span>Tap <em>Download Android app</em> right here on your phone. Android asks once to confirm installation.</span>
+            </li>
+            <li>
+              <strong>3. Upload your resume &amp; preview</strong>
+              <span>Sign in with the details we share, upload your resume, and run a preview cycle before turning on live sends.</span>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -494,10 +382,11 @@ curl -fsS http://127.0.0.1:8000/health</code></pre>
         <span>NextRole</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/YashJadhav1023/Agentic_job_seeker" target="_blank" rel="noopener">App &amp; backend source</a>
-        <a href="https://github.com/YashJadhav1023/Agentic_Next_Role" target="_blank" rel="noopener">Website source</a>
-        <a href="https://github.com/YashJadhav1023/Agentic_job_seeker_Terraform" target="_blank" rel="noopener">AWS Terraform</a>
-        <a href="https://github.com/h4ckf0r0day/obscura" target="_blank" rel="noopener">Obscura (Apache-2.0)</a>
+        <a href="#demo">Demo</a>
+        <a href="#tour">App tour</a>
+        <a href="#how">How it works</a>
+        <a href="#safety">Safety</a>
+        <a href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download APK</a>
       </div>
     </div>
   </footer>

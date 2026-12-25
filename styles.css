@@ -1016,6 +1016,56 @@ h3 {
   text-underline-offset: 3px;
 }
 
+.hero-note-light {
+  color: var(--ink-light-muted);
+}
+
+.onboarding-panel {
+  background: var(--dark-surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.onboarding-panel h3 {
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.setup-steps-clean {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.setup-steps-clean li {
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.setup-steps-clean li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.setup-steps-clean strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.setup-steps-clean span {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-light-muted);
+}
+
 /* Footer */
 .site-footer {
   background: #070d18;

@@ -1,14 +1,12 @@
-# Agentic_Next_Role
+# NextRole
 
-Public website for **NextRole** (`Agentic_job_seeker`) — a self-hosted job-search agent and Flutter Android app.
+Public website for **NextRole** — a hosted job-search assistant paired with an Android app.
 
-- **Live site (GitHub Pages):** https://yashjadhav1023.github.io/Agentic_Next_Role/
-- **App & backend source:** https://github.com/YashJadhav1023/Agentic_job_seeker
-- **Latest signed Android APK:** https://github.com/YashJadhav1023/Agentic_job_seeker/releases/tag/latest
-- **AWS Terraform stack:** https://github.com/YashJadhav1023/Agentic_job_seeker_Terraform
+- **Live website:** https://yashjadhav1023.github.io/Agentic_Next_Role/
+- **Download Android app (APK):** https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk
 
 ## What's inside
 
-- `index.html`, `styles.css`, `app.js`: zero-build static landing page with responsive layout, interactive 19-screen app tour, fallback simulator, SVG chart, and architecture diagram.
-- `assets/video/nextrole-demo.webm`: 26-second 1280×720 product walkthrough recorded from real sanitized NextRole Android QA screenshots.
-- `assets/images/`: optimized WebP screenshots (sensitive emails, personal Gmail, and live server URLs redacted) plus the NextRole icon and favicon.
+- `index.html`, `styles.css`, `app.js`: responsive product site with a narrated walkthrough video, interactive 19-screen Android app tour, safety overview, sample QA progress chart, and direct web APK download.
+- `assets/video/nextrole-demo.mp4`: narrated H.264/AAC 1280×720 walkthrough demo with synced chapters and instant seeking.
+- `assets/images/`: optimized WebP screenshots (personal details, emails, and workspace addresses blurred for privacy) plus the NextRole icon and favicon.
