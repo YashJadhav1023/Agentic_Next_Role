@@ -1,389 +1,268 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NextRole: Your job search, handled for you</title>
-  <meta name="description" content="NextRole is a hosted job search assistant paired with an Android app. Discover matching roles from your resume, review sensitive questions on your phone, and track confirmed applications.">
-  <meta property="og:title" content="NextRole: Your job search, handled for you">
-  <meta property="og:description" content="We host your private NextRole workspace. Download the Android app from the web, upload your resume, and stay in charge of every application.">
-  <meta property="og:image" content="assets/images/demo-poster.webp">
+  <title>NextRole | Your job search, on autopilot</title>
+  <meta name="description" content="Find jobs that match your resume, review applications on Android and track employer confirmations. NextRole hosts your private workspace.">
+  <meta name="theme-color" content="#f2f8ff">
+  <link rel="canonical" href="https://yashjadhav1023.github.io/Agentic_Next_Role/">
+  <meta property="og:title" content="NextRole | Your job search, on autopilot">
+  <meta property="og:description" content="Search across five job boards and company sites. Review applications from your Android phone.">
+  <meta property="og:image" content="https://yashjadhav1023.github.io/Agentic_Next_Role/assets/images/demo-poster.webp?v=2">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/summit.webp" as="image">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path d="m5 4 2.5 4M19 4l-2.5 4" stroke-width="1.5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M.5 18.6C.5 12 5.4 7 12 7s11.5 5 11.5 11.6ZM7 15a1.1 1.1 0 1 0 0-2.2A1.1 1.1 0 0 0 7 15Zm10 0a1.1 1.1 0 1 0 0-2.2A1.1 1.1 0 0 0 17 15Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7c0-1.3 1.4-2.1 2.5-1.4l12.1 7.3c1.1.6 1.1 2.2 0 2.8L8.5 20.7C7.4 21.4 6 20.6 6 19.3Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 11q10 5 20 0m-10 2v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11q0 7 8.5 11 8.5-4 8.5-11V5.5Z"/><path d="m8.5 12 2.4 2.5 4.6-5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  </svg>
   <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="site-header" id="site-header">
     <div class="container nav-row">
-      <a class="brand" href="#top" aria-label="NextRole home">
-        <img src="assets/images/nextrole-icon.png" alt="" width="32" height="32">
-        <span>NextRole</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a href="#demo">Demo</a>
-        <a href="#tour">App tour</a>
+      <a class="brand" href="#top" aria-label="NextRole home"><img src="assets/images/nextrole-icon.png" alt="" width="40" height="40">NextRole</a>
+      <nav id="site-nav" aria-label="Main">
         <a href="#how">How it works</a>
+        <a href="#tour">App tour</a>
+        <a href="#demo">Demo</a>
         <a href="#safety">Safety</a>
-        <a class="nav-cta" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download app</a>
+        <a href="#faq">FAQ</a>
       </nav>
+      <a class="btn nav-cta" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download APK</a>
+      <button class="menu-toggle circle" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </header>
 
   <main id="main">
-    <!-- 1. Hero -->
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Your job search, handled for you.</h1>
-          <p class="hero-lead">We host your private workspace. You review every sensitive step on Android.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download Android app</a>
-            <a class="btn btn-secondary" href="#demo">Watch narrated demo</a>
+    <section class="hero landscape" aria-labelledby="hero-heading">
+      <div class="container opening">
+        <div class="pitch">
+          <h1 id="hero-heading">Your job search,<br><span>on autopilot.</span></h1>
+          <p>NextRole finds jobs that match your resume, fills out applications, and pauses when it needs your input.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg>Download for Android</a>
+            <a class="btn secondary watch" href="#demo"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch demo</a>
           </div>
-          <p class="hero-note">Hosted for you. Preview mode is on by default.</p>
         </div>
-
-        <figure class="hero-visual">
-          <div class="shot-frame shot-hero">
-            <img src="assets/images/screen-home.webp" alt="NextRole Android Home screen showing daily progress, active resume, saved answers, and pending questions" width="720" height="1600" fetchpriority="high">
+        <div class="showcase" aria-label="Sample app activity" role="group">
+          <div class="device-motion">
+            <button class="device" type="button" aria-label="Enlarge the Home screen" data-screen="home">
+              <span class="glass"><img src="assets/images/screen-home.webp?v=2" alt="NextRole Home with autopilot active and 25 jobs ready" width="720" height="1600" fetchpriority="high"></span>
+            </button>
           </div>
-          <figcaption class="visual-caption">Home screen from the Android app before live sends are enabled.</figcaption>
-        </figure>
+          <button type="button" class="preview ready" aria-pressed="false" data-screen="jobs-ready" title="Show ready jobs">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span><span><strong>25 jobs ready</strong><small>Matched to your resume</small></span>
+          </button>
+          <button type="button" class="preview applied" aria-pressed="false" data-screen="jobs-applied" title="Show confirmed applications">
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong>Application confirmed</strong><small>Platform Engineer</small></span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Narrated Video Walkthrough -->
-    <section class="band-dark" id="demo">
-      <div class="container">
-        <div class="section-head head-light">
-          <h2>Watch the walkthrough with sound.</h2>
-          <p>Eighty-five seconds across seven real Android screens. Select any chapter below to jump directly to that moment.</p>
-        </div>
+    <div class="channels" role="group" aria-label="Supported job boards">
+      <div class="container channel-row">
+        <h2>Search across</h2>
+        <ul>
+          <li class="linkedin">Linked<span>in</span></li>
+          <li class="indeed">indeed</li>
+          <li class="naukri"><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M28 2C18 9 1 3 1 17a13 13 0 0 0 26 0Z" fill="currentColor"/><path d="M7 15q6 7 14-2" stroke="var(--surface)" fill="none" stroke-width="2.8" stroke-linecap="round"/></svg>naukri</li>
+          <li class="google">Google <span>Jobs</span></li>
+          <li class="glassdoor">glassdoor</li>
+        </ul>
+      </div>
+    </div>
 
-        <div class="demo-layout">
-          <div class="video-stage">
-            <video id="demo-video" controls playsinline preload="metadata" poster="assets/images/demo-poster.webp" width="1280" height="720" aria-label="NextRole 85-second narrated Android walkthrough video">
-              <source src="assets/video/nextrole-demo.mp4" type="video/mp4">
-              Your browser does not support MP4 video. Browse every screen in the interactive tour below.
+    <section id="how" class="section">
+      <div class="container split">
+        <div>
+          <h2>From your resume to a confirmed application.</h2>
+          <p class="lead">We host your private workspace. You manage your job search from your phone.</p>
+          <a class="text-action watch" href="#demo"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>See how it works</a>
+        </div>
+        <div class="steps">
+          <details name="steps" open><summary><span class="index">1</span>Add your resume</summary><p>Choose the roles you want, where you can work and how many applications to send each day.</p></details>
+          <details name="steps"><summary><span class="index">2</span>Find open roles</summary><p>Search five job boards, company career pages and recent hiring posts.</p></details>
+          <details name="steps"><summary><span class="index">3</span>Review your matches</summary><p>NextRole compares jobs with your resume and groups repeated listings. Choose which ones to pursue.</p></details>
+          <details name="steps"><summary><span class="index">4</span>Answer new questions</summary><p>A new question, sign-in or identity check pauses the application so you can finish the step on your phone.</p></details>
+          <details name="steps"><summary><span class="index">5</span>Check the confirmation</summary><p>A role moves to Applied only when the employer confirms it. Anything uncertain stays open for review.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section night">
+      <div class="container">
+        <div class="demo-heading">
+          <h2>Watch NextRole in action.</h2>
+          <label class="speed">Playback speed
+            <select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          </label>
+        </div>
+        <div class="demo-grid">
+          <div class="player">
+            <video id="demo-video" aria-label="NextRole narrated walkthrough" controls playsinline preload="none" width="1920" height="1080" poster="assets/images/demo-poster.webp?v=2">
+              <source src="assets/video/nextrole-mobile.mp4" media="(max-width: 700px)" type="video/mp4">
+              <source src="assets/video/nextrole-demo.mp4?v=2" type="video/mp4">
+              <track default kind="captions" label="English" srclang="en" src="assets/video/nextrole-en.vtt">
+              <a href="assets/video/nextrole-demo.mp4?v=2">Open the walkthrough</a>
             </video>
+            <button class="play-cover" type="button" aria-label="Play narrated walkthrough"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+            <p id="video-message" role="status"></p>
           </div>
-
-          <div class="chapter-list" role="group" aria-label="Video chapters">
-            <button class="chapter-btn active" type="button" data-time="0">
-              <span class="ch-head"><span class="ch-title">Autopilot home</span><span class="ch-time">0:00</span></span>
-              <span class="ch-meta">Daily counts and pending questions</span>
-            </button>
-            <button class="chapter-btn" type="button" data-time="13.98">
-              <span class="ch-head"><span class="ch-title">Job board search</span><span class="ch-time">0:14</span></span>
-              <span class="ch-meta">Five major boards in one run</span>
-            </button>
-            <button class="chapter-btn" type="button" data-time="26.28">
-              <span class="ch-head"><span class="ch-title">Career pages</span><span class="ch-time">0:26</span></span>
-              <span class="ch-meta">Direct employer roles without noise</span>
-            </button>
-            <button class="chapter-btn" type="button" data-time="37.71">
-              <span class="ch-head"><span class="ch-title">Answer once</span><span class="ch-time">0:38</span></span>
-              <span class="ch-meta">Save answers for matching forms</span>
-            </button>
-            <button class="chapter-btn" type="button" data-time="51.02">
-              <span class="ch-head"><span class="ch-title">Verified applied</span><span class="ch-time">0:51</span></span>
-              <span class="ch-meta">Counts only real confirmations</span>
-            </button>
-            <button class="chapter-btn" type="button" data-time="63.37">
-              <span class="ch-head"><span class="ch-title">Schedules and limits</span><span class="ch-time">1:03</span></span>
-              <span class="ch-meta">Daily caps and instant pause</span>
-            </button>
-            <button class="chapter-btn" type="button" data-time="72.57">
-              <span class="ch-head"><span class="ch-title">Progress report</span><span class="ch-time">1:13</span></span>
-              <span class="ch-meta">Emails, applies, and weekly trend</span>
-            </button>
+          <div class="chapters" aria-label="Video chapters" role="group">
+            <button type="button" class="chapter-btn active" data-time="0"><span class="ch-time">0:00</span>Your dashboard</button>
+            <button type="button" class="chapter-btn" data-time="11.7"><span class="ch-time">0:12</span>Job boards</button>
+            <button type="button" class="chapter-btn" data-time="22.266667"><span class="ch-time">0:22</span>Company sites</button>
+            <button type="button" class="chapter-btn" data-time="32"><span class="ch-time">0:32</span>Screening questions</button>
+            <button type="button" class="chapter-btn" data-time="43.133333"><span class="ch-time">0:43</span>Confirmations</button>
+            <button type="button" class="chapter-btn" data-time="49.033333"><span class="ch-time">0:49</span>Schedules</button>
+            <button type="button" class="chapter-btn" data-time="56.633333"><span class="ch-time">0:57</span>Progress report</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Interactive App Tour (all 19 real screenshots) -->
-    <section class="band-light" id="tour">
+    <section id="tour" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>Every screen in the Android app.</h2>
-          <p>Browse real screenshots across search, review, schedules, and reports. Personal emails and workspace links are blurred.</p>
-        </div>
-
+        <h2>Explore the Android app.</h2>
         <div class="tour-tabs" role="tablist" aria-label="App workflows">
-          <button class="tour-tab active" role="tab" aria-selected="true" data-group="discover" type="button">Find jobs</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="pipeline" type="button">Review and apply</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="control" type="button">Schedules and memory</button>
-          <button class="tour-tab" role="tab" aria-selected="false" data-group="settings" type="button">Reports and settings</button>
+          <button class="tour-tab active" type="button" role="tab" id="tab-discover" aria-controls="tour-stage" aria-selected="true" data-group="discover">Find jobs</button>
+          <button class="tour-tab" type="button" role="tab" id="tab-pipeline" aria-controls="tour-stage" aria-selected="false" data-group="pipeline">Applications</button>
+          <button class="tour-tab" type="button" role="tab" id="tab-control" aria-controls="tour-stage" aria-selected="false" data-group="control">Schedules</button>
+          <button class="tour-tab" type="button" role="tab" id="tab-settings" aria-controls="tour-stage" aria-selected="false" data-group="settings">Settings</button>
         </div>
-
-        <div class="tour-stage">
-          <div class="tour-phone-col">
-            <div class="shot-frame shot-tour">
-              <img id="tour-image" src="assets/images/screen-search-boards.webp" alt="Search five major job boards together" width="720" height="1600">
-            </div>
-          </div>
-
-          <div class="tour-detail-col">
-            <h3 id="tour-title">Search five major job boards together</h3>
-            <p id="tour-desc" class="tour-desc">Pick any city or Remote and scan LinkedIn, Indeed, Naukri, Google Jobs, and Glassdoor in one pass tailored to your resume.</p>
-
-            <dl class="tour-facts">
-              <div>
-                <dt>Handles for you</dt>
-                <dd id="tour-auto">Filters out unrelated titles, removes duplicates, and ranks matches against your resume.</dd>
-              </div>
-              <div>
-                <dt>Stays in your control</dt>
-                <dd id="tour-control">Starts in preview mode so you pick which boards run and review results first.</dd>
-              </div>
-            </dl>
-
-            <div class="tour-thumbs" id="tour-thumbs" aria-label="Screens in this workflow"></div>
-
+        <div id="tour-stage" class="split" role="tabpanel" aria-labelledby="tab-discover">
+          <div class="tour-view">
+            <button type="button" class="tour-zoom" aria-label="Enlarge screenshot">
+              <img id="tour-image" src="assets/images/screen-search-boards.webp?v=2" alt="Search across five job boards" width="720" height="1600" loading="lazy">
+              <span class="circle"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </button>
             <div class="tour-nav-btns">
-              <button class="btn btn-quiet" id="tour-prev" type="button">Previous screen</button>
-              <button class="btn btn-quiet" id="tour-next" type="button">Next screen</button>
+              <button class="circle" id="tour-prev" type="button" aria-label="Previous screen"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+              <span id="tour-count">1 / 19</span>
+              <button class="circle" id="tour-next" type="button" aria-label="Next screen"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
             </div>
           </div>
+          <div class="tour-info">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="tour-title">Search across five job boards</h3>
+              <p id="tour-desc">Pick a city or search for remote work across LinkedIn, Indeed, Naukri, Google Jobs and Glassdoor.</p>
+            </div>
+            <dl class="tour-facts">
+              <div><dt>What NextRole does</dt><dd id="tour-auto">Filters unrelated titles, groups duplicates and ranks matches against your resume.</dd></div>
+              <div><dt>What you decide</dt><dd id="tour-control">Choose which boards to include. Preview the results before applying.</dd></div>
+            </dl>
+            <div class="tour-thumbs" id="tour-thumbs" role="group" aria-label="Screens in this workflow"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Five-step workflow (open typographic ledger, no card repetition) -->
-    <section class="band-tint" id="how">
-      <div class="container">
-        <div class="section-head">
-          <h2>From resume to confirmed application.</h2>
-          <p>NextRole records every role it touches so you never apply twice or wonder what went through.</p>
-        </div>
-
-        <ol class="step-ledger" aria-label="How NextRole works">
-          <li>
-            <span class="step-num">01</span>
-            <h3>Upload your resume</h3>
-            <p>Set target roles, preferred cities or Remote, and daily limits once.</p>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <h3>Discover openings</h3>
-            <p>Scan job boards, company career pages, and recruiter hiring posts continuously.</p>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <h3>Filter and dedupe</h3>
-            <p>Low-fit roles, out-of-area onsite jobs, and repeated listings drop out early.</p>
-          </li>
-          <li>
-            <span class="step-num">04</span>
-            <h3>Pause when needed</h3>
-            <p>Unknown questions, logins, and security checks alert your phone before continuing.</p>
-          </li>
-          <li>
-            <span class="step-num">05</span>
-            <h3>Confirm every apply</h3>
-            <p>A role moves to Applied only after an explicit employer confirmation appears.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 5. Safety & Human-in-the-Loop -->
-    <section class="band-white" id="safety">
-      <div class="container">
-        <div class="section-head">
-          <h2>Automation stops where your judgment starts.</h2>
-          <p>NextRole never bypasses security checks and never guesses on legal, visa, or salary questions.</p>
-        </div>
-
-        <div class="safety-grid">
-          <ul class="safety-points">
-            <li>
-              <strong>Preview mode by default</strong>
-              <span>Every workflow previews planned actions until you switch live submissions on.</span>
-            </li>
-            <li>
-              <strong>Answer once, reuse carefully</strong>
-              <span>New screening questions pause with exact wording. Sensitive answers stay scoped safely to the right employer and location.</span>
-            </li>
-            <li>
-              <strong>Quick phone handoff</strong>
-              <span>Logins and human checks pause neatly so you finish them on your phone, then NextRole resumes.</span>
-            </li>
-            <li>
-              <strong>Limits, cooldowns, and instant pause</strong>
-              <span>Daily caps, a 60-day company email cooldown, and a one-tap pause switch protect your accounts.</span>
-            </li>
-            <li>
-              <strong>Private hosted workspace</strong>
-              <span>Your resume, saved answers, and connected accounts stay isolated for you alone.</span>
-            </li>
+    <section id="safety" class="section frost">
+      <div class="container split">
+        <div>
+          <h2>You decide when to send.</h2>
+          <ul class="safelist">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Start in preview mode</h3><p>Preview applications and emails before enabling live sends.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Handle sensitive steps</h3><p>Answer questions and handle sign-ins and security checks.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Set limits or pause</h3><p>Set daily limits and hours. Emails have a 60-day cooldown per company.</p></div></li>
           </ul>
-
-          <div class="safety-visuals">
-            <figure class="shot-card">
-              <img src="assets/images/screen-menu-memory.webp" alt="Menu and Memory screen showing saved form answers and safety settings" width="720" height="1600" loading="lazy">
-              <figcaption>Saved form answers and daily safety settings.</figcaption>
-            </figure>
-            <figure class="shot-card">
-              <img src="assets/images/screen-phone-alerts.webp" alt="Phone alerts screen showing notification options" width="720" height="1600" loading="lazy">
-              <figcaption>Phone alerts whenever your input is needed.</figcaption>
-            </figure>
-          </div>
+        </div>
+        <div class="safety-pair">
+          <a href="assets/images/screen-menu-memory.webp?v=2" data-enlarge><img src="assets/images/screen-menu-memory.webp?v=2" loading="lazy" width="720" height="1600" alt="Saved answers and controls for automated runs"></a>
+          <a href="assets/images/screen-phone-alerts.webp?v=2" data-enlarge><img src="assets/images/screen-phone-alerts.webp?v=2" loading="lazy" width="720" height="1600" alt="Android alert settings and test notification"></a>
         </div>
       </div>
     </section>
 
-    <!-- 6. Sample Report Snapshot & Platform Coverage -->
-    <section class="band-tint" id="results">
+    <section id="results" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>Real activity and honest counts.</h2>
-          <p>Sample numbers come from the Android QA report screenshot. Your results depend on your role, market, and limits.</p>
-        </div>
-
-        <div class="evidence-grid">
-          <div class="chart-box">
-            <h3>Progress report snapshot</h3>
-            <p class="panel-note">Sample counts captured from the Android QA report.</p>
-            <svg class="bar-chart" viewBox="0 0 560 270" role="img" aria-label="Bar chart showing 848 jobs found, 319 HR contacts, 87 saved answers, 54 emails sent, and 12 confirmed applications">
-              <g class="grid-lines">
-                <line x1="150" y1="22" x2="520" y2="22" />
-                <line x1="150" y1="242" x2="520" y2="242" />
-              </g>
-              <g class="bar-row">
-                <text x="138" y="48" text-anchor="end">Jobs found</text>
-                <rect class="bar-primary" x="150" y="32" width="330" height="24" rx="6" />
-                <text x="488" y="49" class="bar-val">848</text>
-              </g>
-              <g class="bar-row">
-                <text x="138" y="92" text-anchor="end">HR contacts</text>
-                <rect class="bar-secondary" x="150" y="76" width="124" height="24" rx="6" />
-                <text x="282" y="93" class="bar-val">319</text>
-              </g>
-              <g class="bar-row">
-                <text x="138" y="136" text-anchor="end">Saved answers</text>
-                <rect class="bar-slate" x="150" y="120" width="34" height="24" rx="6" />
-                <text x="192" y="137" class="bar-val">87</text>
-              </g>
-              <g class="bar-row">
-                <text x="138" y="180" text-anchor="end">Emails sent</text>
-                <rect class="bar-teal" x="150" y="164" width="21" height="24" rx="6" />
-                <text x="179" y="181" class="bar-val">54</text>
-              </g>
-              <g class="bar-row">
-                <text x="138" y="224" text-anchor="end">Confirmed applies</text>
-                <rect class="bar-green" x="150" y="208" width="8" height="24" rx="6" />
-                <text x="166" y="225" class="bar-val">12</text>
-              </g>
-            </svg>
-            <p class="chart-foot">Confirmed applies are lower because NextRole filters strictly and requires explicit portal confirmation.</p>
-          </div>
-
-          <div class="limits-box">
-            <h3>Where NextRole helps</h3>
-            <p class="panel-note">Each platform uses the safest route so your accounts stay protected.</p>
-            <table class="limits-table">
-              <thead>
-                <tr>
-                  <th scope="col">Platform</th>
-                  <th scope="col">Discovery</th>
-                  <th scope="col">Applying</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Company career sites</td>
-                  <td>Direct site scan</td>
-                  <td>Automated with pause</td>
-                </tr>
-                <tr>
-                  <td>LinkedIn</td>
-                  <td>Listings and hiring posts</td>
-                  <td>Easy Apply with review</td>
-                </tr>
-                <tr>
-                  <td>Indeed</td>
-                  <td>Open role discovery</td>
-                  <td>Direct site or phone finish</td>
-                </tr>
-                <tr>
-                  <td>Naukri</td>
-                  <td>Listings and alert links</td>
-                  <td>One-tap phone finish</td>
-                </tr>
-                <tr>
-                  <td>Google Forms</td>
-                  <td>Posts and email links</td>
-                  <td>Signed-in phone finish</td>
-                </tr>
-                <tr>
-                  <td>Recruiter email</td>
-                  <td>Published HR contacts</td>
-                  <td>From your linked email</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <h2>Track confirmed applications.</h2>
+        <div class="split results-grid">
+          <figure>
+            <figcaption>Sample Android QA report</figcaption>
+            <dl class="chart">
+              <div><dt>Jobs found</dt><dd>848</dd><span aria-hidden="true" style="--share:1.0000"></span></div>
+              <div><dt>HR contacts</dt><dd>319</dd><span aria-hidden="true" style="--share:0.3762"></span></div>
+              <div><dt>Saved answers</dt><dd>87</dd><span aria-hidden="true" style="--share:0.1026"></span></div>
+              <div><dt>Emails sent</dt><dd>54</dd><span aria-hidden="true" style="--share:0.0637"></span></div>
+              <div><dt>Confirmed applications</dt><dd>12</dd><span aria-hidden="true" style="--share:0.0142"></span></div>
+            </dl>
+            <p class="fine">Excludes previews. Results vary.</p>
+          </figure>
+          <table>
+            <caption>Application routes</caption>
+            <thead><tr><th scope="col">Platform</th><th scope="col">Discovery</th><th scope="col">Applying</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Company sites</th><td>Career pages</td><td>Forms with review</td></tr>
+              <tr><th scope="row">LinkedIn</th><td>Jobs and posts</td><td>Easy Apply with review</td></tr>
+              <tr><th scope="row">Indeed</th><td>Listings</td><td>Site or phone</td></tr>
+              <tr><th scope="row">Naukri</th><td>Jobs and alerts</td><td>Finish on phone</td></tr>
+              <tr><th scope="row">Google Forms</th><td>Shared links</td><td>Phone sign-in</td></tr>
+              <tr><th scope="row">Recruiter email</th><td>Public HR contacts</td><td>Linked account</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- 7. Hosted Onboarding & Web Download -->
-    <section class="band-dark band-final" id="download">
-      <div class="container final-grid">
-        <div class="final-copy">
-          <h2>Download the app from the web.</h2>
-          <p class="final-lead">No servers to set up and no technical setup. We host your private workspace so you just install the Android app and sign in.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download APK</a>
-            <a class="btn btn-outline-light" href="#demo">Watch demo</a>
-          </div>
-          <p class="hero-note-light">Direct Android download. In-app prompts notify you when updates arrive.</p>
+    <section id="faq" class="section">
+      <div class="container split">
+        <h2>Before you download.</h2>
+        <div class="answers">
+          <details><summary>Do I need a workspace?</summary><p>Yes. We set up and manage a private NextRole workspace for you. Once you have your connection details, enter them in the Android app to get started.</p></details>
+          <details><summary>Can I preview a search?</summary><p>Yes. Preview mode is on by default. Review the matches and planned actions before enabling live submissions.</p></details>
+          <details><summary>Who answers sensitive questions?</summary><p>You do. NextRole pauses for questions about salary or work eligibility. You can review saved answers on your phone and decide which ones to reuse on similar forms.</p></details>
+          <details><summary>How do I install the app?</summary><p>Download the APK on your Android phone, open it and follow the Android installation prompts. The app lets you know when an update is available.</p></details>
         </div>
+      </div>
+    </section>
 
-        <ol class="onboarding-panel" aria-label="Three steps to start">
-          <li>
-            <strong>We set up your workspace</strong>
-            <span>Your private NextRole workspace is hosted and maintained for you.</span>
-          </li>
-          <li>
-            <strong>Install the Android app</strong>
-            <span>Download directly from this page and confirm installation once on Android.</span>
-          </li>
-          <li>
-            <strong>Upload your resume and preview</strong>
-            <span>Connect with your workspace details and preview before turning live sends on.</span>
-          </li>
+    <section id="download" class="section landscape">
+      <div class="container split">
+        <div>
+          <h2>Get NextRole for Android.</h2>
+          <p class="lead">Already have your workspace details? Install the app and preview your first search.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg>Download APK</a>
+            <a class="btn secondary watch" href="#demo"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Watch demo</a>
+          </div>
+        </div>
+        <ol class="onboarding">
+          <li>We set up your private workspace.</li>
+          <li>Install the APK on your Android phone.</li>
+          <li>Connect your workspace, upload your resume and preview your matches.</li>
         </ol>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div class="footer-brand">
-        <img src="assets/images/nextrole-icon.png" alt="" width="24" height="24">
-        <span>NextRole</span>
-      </div>
-      <div class="footer-links">
-        <a href="#demo">Demo</a>
-        <a href="#tour">App tour</a>
-        <a href="#how">How it works</a>
-        <a href="#safety">Safety</a>
-        <a href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download APK</a>
-      </div>
+  <footer>
+    <div class="container">
+      <a class="brand" href="#top" aria-label="NextRole home"><img src="assets/images/nextrole-icon.png" alt="" width="40" height="40">NextRole</a>
+      <nav aria-label="Footer"><a href="#demo">Demo</a><a href="#tour">App tour</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">Download APK</a></nav>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-top">
+      <span id="viewer-title"></span>
+      <button class="circle" type="button" aria-label="Close preview" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewer-scroll"><img src="assets/images/screen-home.webp?v=2" alt="" width="720" height="1600" loading="lazy"></div>
+  </dialog>
 </body>
 </html>

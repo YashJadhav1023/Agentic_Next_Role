@@ -1,279 +1,367 @@
 (() => {
-  // Mobile menu toggle
-  const menuBtn = document.querySelector(".menu-toggle");
-  const nav = document.getElementById("site-nav");
-  if (menuBtn && nav) {
-    menuBtn.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    nav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      })
-    );
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const header = $("#site-header");
+  const nav = $("#site-nav");
+  const menu = $(".menu-toggle");
+  const links = all("a", nav);
+  const sections = links.map(link => $(link.hash));
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
 
-  // Video chapters sync (with sound enabled on user click)
-  const video = document.getElementById("demo-video");
-  const chapters = [...document.querySelectorAll(".chapter-btn")];
-  const chapterStarts = chapters.map((b) => parseFloat(b.dataset.time || "0"));
-
-  function setActiveChapter(idx) {
-    chapters.forEach((b, i) => b.classList.toggle("active", i === idx));
-  }
-
-  chapters.forEach((btn, idx) => {
-    btn.addEventListener("click", () => {
-      setActiveChapter(idx);
-      if (video) {
-        video.muted = false;
-        video.currentTime = chapterStarts[idx];
-        const p = video.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
-      }
-    });
+  menu.addEventListener("click", () => {
+    const open = !nav.classList.contains("open");
+    setMenu(open);
+    if (open) links[0].focus();
   });
-
-  if (video) {
-    video.addEventListener("timeupdate", () => {
-      const t = video.currentTime;
-      let active = 0;
-      for (let i = 0; i < chapterStarts.length; i++) {
-        if (t >= chapterStarts[i] - 0.15) active = i;
-      }
-      setActiveChapter(active);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (nav.classList.contains("open") && !menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener("focusin", event => {
+    if (!header.contains(event.target) && nav.classList.contains("open")) setMenu(false);
+  });
+  matchMedia("(max-width: 940px)").addEventListener("change", () => setMenu(false));
+  let frame;
+  function markLocation() {
+    frame = null;
+    header.classList.toggle("solid", scrollY > 16);
+    const line = header.offsetHeight + 36;
+    sections.forEach((section, i) => {
+      const { top, bottom } = section.getBoundingClientRect();
+      if (top <= line && bottom > line) links[i].setAttribute("aria-current", "location");
+      else links[i].removeAttribute("aria-current");
     });
   }
+  window.addEventListener("scroll", () => {
+    if (!frame) frame = requestAnimationFrame(markLocation);
+  }, { passive: true });
+  markLocation();
 
-  // All 19 real Android app screenshots grouped by workflow (customer-facing copy)
-  const TOUR_GROUPS = {
+  const chart = $(".chart");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        chart.classList.add("in-view");
+        observer.disconnect();
+      }
+    }, { threshold: .25 });
+    observer.observe(chart);
+  }
+
+  const video = $("#demo-video");
+  const chapters = all(".chapter-btn");
+  const speed = $("#speed");
+  const cover = $(".play-cover");
+  const message = $("#video-message");
+  let activeChapter = -1;
+  function syncChapters() {
+    const index = chapters.reduce((active, button, i) =>
+      video.currentTime + .015 >= Number(button.dataset.time) ? i : active, 0);
+    const start = Number(chapters[index].dataset.time);
+    const end = Number(chapters[index + 1]?.dataset.time || video.duration);
+    const ratio = end > start ? (video.currentTime - start) / (end - start) : 0;
+    chapters[index].style.setProperty("--progress", Math.min(1, Math.max(0, ratio)));
+    if (index === activeChapter) return;
+    activeChapter = index;
+    chapters.forEach((button, i) => {
+      button.classList.toggle("active", i === index);
+      if (i === index) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  }
+  async function play(time) {
+    message.textContent = "";
+    try {
+      if (time !== undefined) video.currentTime = time;
+      await video.play();
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        message.textContent = "Playback couldn’t start. Try the player controls or reload the page.";
+        cover.hidden = true;
+      }
+    }
+  }
+  cover.addEventListener("click", () => {
+    play();
+    video.focus({ preventScroll: true });
+  });
+  all(".watch").forEach(link => link.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) play();
+  }));
+  chapters.forEach(button => button.addEventListener("click", () => {
+    play(Number(button.dataset.time));
+    const rect = video.getBoundingClientRect();
+    if (rect.top < header.offsetHeight || rect.bottom > innerHeight) {
+      video.scrollIntoView({ block: "center" });
+    }
+  }));
+  speed.addEventListener("change", () => {
+    video.defaultPlaybackRate = video.playbackRate = Number(speed.value);
+  });
+  video.addEventListener("ratechange", () => {
+    const value = String(video.playbackRate);
+    if (![...speed.options].some(option => option.value === value)) {
+      speed.add(new Option(value + "×", value));
+    }
+    speed.value = value;
+  });
+  video.addEventListener("play", () => {
+    cover.hidden = true;
+    message.textContent = "";
+  });
+  video.addEventListener("ended", () => { cover.hidden = false; });
+  video.addEventListener("error", () => {
+    message.textContent = "The demo couldn’t load. Check your connection and reload the page.";
+    cover.hidden = true;
+  });
+  video.addEventListener("timeupdate", syncChapters);
+  video.addEventListener("seeked", syncChapters);
+  syncChapters();
+
+  // Keep the actual captures and their descriptions together.
+  const groups = {
     discover: [
-      {
-        label: "Boards",
-        img: "assets/images/screen-search-boards.webp",
-        title: "Search five major job boards together",
-        desc: "Pick any city or Remote and scan LinkedIn, Indeed, Naukri, Google Jobs, and Glassdoor in a single pass tailored to your resume.",
-        auto: "Filters out unrelated titles, removes duplicate listings, and ranks every match against your uploaded resume.",
-        control: "Starts in preview mode so you can inspect results and choose which boards to include.",
-      },
-      {
-        label: "Career sites",
-        img: "assets/images/screen-search-career.webp",
-        title: "Find openings straight on company sites",
-        desc: "Enter specific company websites or let NextRole scan employers from your contacts to catch direct roles early.",
-        auto: "Reads open listings reliably, even when pages load dynamically, without losing momentum during a scan.",
-        control: "Scanning only discovers jobs; nothing is submitted until you approve it.",
-      },
-      {
-        label: "Hiring posts",
-        img: "assets/images/screen-search-posts.webp",
-        title: "Spot recent recruiter hiring posts",
-        desc: "Pulls out real hiring posts, published recruiter contact details, and direct application links matched to your target role.",
-        auto: "Screens out unrelated updates and job-seeker posts before anything reaches your list.",
-        control: "Opens in preview mode with auto-apply switched off until you decide to act.",
-      },
-      {
-        label: "HR emails",
-        img: "assets/images/screen-search-hr.webp",
-        title: "Discover verified recruiter contacts",
-        desc: "Finds publicly listed HR contacts, checks deliverability, and tracks who you have already contacted. (Addresses blurred for privacy.)",
-        auto: "Prevents repeat emails to the same company within 60 days and respects opt-outs automatically.",
-        control: "Shows status and confidence beside every contact before any message goes out.",
-      },
-      {
-        label: "Naukri alerts",
-        img: "assets/images/screen-naukri-alerts.webp",
-        title: "Review Naukri job alerts cleanly",
-        desc: "Paste direct links from your Naukri alert emails to validate and organize them right on your phone.",
-        auto: "Extracts clean job links and strips messy tracking parameters automatically.",
-        control: "Never stores raw email text and never applies without your tap.",
-      },
+      ["search-boards", "Boards", "Search across five job boards",
+        "Pick a city or search for remote work across LinkedIn, Indeed, Naukri, Google Jobs and Glassdoor.",
+        "Filters unrelated titles, groups duplicates and ranks matches against your resume.",
+        "Choose which boards to include. Preview the results before applying."],
+      ["search-career", "Career sites", "Look on company sites",
+        "Check employers’ career pages for openings that match your search.",
+        "Collects listings from company sites and adds them to your jobs list.",
+        "Enter companies yourself or use your contacts. A scan doesn’t send applications."],
+      ["search-posts", "Hiring posts", "Find roles in hiring posts",
+        "Look for recent recruiter posts about your target role.",
+        "Picks out job links and published contact details while filtering unrelated updates.",
+        "Preview the posts and decide which opportunities to follow."],
+      ["search-hr", "HR emails", "Find recruiter contacts",
+        "See the contact status and confidence before you send an email.",
+        "Checks public addresses, respects opt-outs and tracks the 60-day cooldown.",
+        "Review contacts before sending. Addresses are hidden in this example."],
+      ["naukri-alerts", "Naukri alerts", "Collect jobs from Naukri alerts",
+        "Paste links from an alert email to review the roles in the app.",
+        "Extracts job links and removes tracking parameters.",
+        "Select the jobs to keep and finish your applications on your phone."]
     ],
     pipeline: [
-      {
-        label: "Home",
-        img: "assets/images/screen-home.webp",
-        title: "Your entire job search on one screen",
-        desc: "See whether scheduled runs are active, today's confirmed applications and emails, pending questions, and resume setup progress.",
-        auto: "Updates live as searches finish or whenever NextRole needs a quick answer.",
-        control: "Includes an instant Autopilot switch and pause control right at the top.",
-      },
-      {
-        label: "All jobs",
-        img: "assets/images/screen-jobs-all.webp",
-        title: "Every role organized by stage",
-        desc: "Filter across All, Ready, Needs Review, Drafts, Emailed, Applied, Failed, and Skipped / Closed with match scores and clear reasons.",
-        auto: "Ranks each role against your resume and groups duplicate postings together.",
-        control: "Search inside any stage, select roles in bulk, or review details before taking action.",
-      },
-      {
-        label: "Ready",
-        img: "assets/images/screen-jobs-ready.webp",
-        title: "Focus on your strongest matches first",
-        desc: "Highlights roles ready to go and flags listings that need a quick employer link check or phone finish.",
-        auto: "Checks role fit, location rules, and application paths before queueing anything.",
-        control: "Pick preview or live mode inside the review sheet before any form submits.",
-      },
-      {
-        label: "Needs review",
-        img: "assets/images/screen-jobs-review.webp",
-        title: "Answer once, reuse safely later",
-        desc: "New screening questions pause the application and appear here with the employer's exact wording so you stay accurate.",
-        auto: "Saves approved answers neatly in your memory list for matching future forms.",
-        control: "Visa, work authorization, legal, and salary questions are never guessed for you.",
-      },
-      {
-        label: "Applied",
-        img: "assets/images/screen-jobs-applied.webp",
-        title: "Confirmed applications only",
-        desc: "Shows roles where the employer portal displayed a brand-new confirmation screen after submission.",
-        auto: "Prevents duplicate applications and halts follow-up cold emails once confirmed.",
-        control: "Tap any row to check the recorded confirmation details.",
-      },
+      ["home", "Home", "Your day at a glance",
+        "See confirmed applications, recruiter emails, pending questions and resume setup.",
+        "Updates the dashboard as searches finish or need an answer.",
+        "Review outstanding questions, run a search or pause autopilot."],
+      ["jobs-all", "All jobs", "Follow each role by stage",
+        "Track drafts, reviews, emails, applications and closed listings in one place.",
+        "Ranks matches against your resume and groups repeated listings.",
+        "Filter by stage, select several jobs together or open a single role."],
+      ["jobs-ready", "Ready", "Review your strongest matches",
+        "See which roles are ready and which still need an employer link or a step on your phone.",
+        "Checks role fit, location and available application routes.",
+        "Review the job and choose between a preview and a live submission."],
+      ["jobs-review", "Needs review", "Answer a new question",
+        "Read the employer’s wording before you respond.",
+        "Pauses the application and keeps approved answers for similar forms.",
+        "Supply your own salary, visa and work eligibility answers."],
+      ["jobs-applied", "Applied", "Check the confirmation",
+        "See the jobs where the employer confirmed your application.",
+        "Records the confirmation to help avoid a second application or follow-up email.",
+        "Open a role to check its confirmation details."]
     ],
     control: [
-      {
-        label: "Live runs",
-        img: "assets/images/screen-runs-history.webp",
-        title: "Follow every run in real time",
-        desc: "Track active, finished, paused, and failed tasks with confirmed application and email totals on each card.",
-        auto: "Handles multiple lightweight searches smoothly while keeping sensitive account sessions orderly.",
-        control: "Cancel any queued or running task straight from the timeline.",
-      },
-      {
-        label: "Schedule",
-        img: "assets/images/screen-runs-schedule.webp",
-        title: "Hands-free routines around the clock",
-        desc: "Build daily or custom schedules combining board searches, hiring post scans, contact discovery, and email outreach.",
-        auto: "Runs continuously in your hosted workspace during the exact hours you allow.",
-        control: "Toggle, edit, pause, or trigger any schedule independently anytime.",
-      },
-      {
-        label: "Run detail",
-        img: "assets/images/screen-run-detail.webp",
-        title: "Clear receipts for every cycle",
-        desc: "See how many jobs were found, skipped, held for review, or completed, plus the health of your connected accounts.",
-        auto: "Keeps readable summaries without exposing passwords or private keys.",
-        control: "Expand any held item to see exactly why it waited.",
-      },
-      {
-        label: "Memory & safety",
-        img: "assets/images/screen-menu-memory.webp",
-        title: "Saved answers and safety guardrails",
-        desc: "Review your active resume, saved form answers, daily sending caps, allowed hours, and company blocklists in one place.",
-        auto: "Tracks how often each saved answer is reused across future applications.",
-        control: "Search every feature or pause automated runs in a single tap.",
-      },
+      ["runs-history", "Live runs", "Follow searches in progress",
+        "See active, completed, paused and failed tasks on a timeline.",
+        "Tracks application and email totals for each run.",
+        "Cancel a queued or running task from the timeline."],
+      ["runs-schedule", "Schedule", "Choose your hours",
+        "Schedule job searches, hiring posts and recruiter outreach together or separately.",
+        "Runs scheduled tasks in your private workspace during your chosen hours.",
+        "Edit, pause or start any schedule."],
+      ["run-detail", "Run detail", "See why a job is on hold",
+        "Inspect what a search found, skipped or left for you to finish.",
+        "Summarizes results and connected account status.",
+        "Expand a held item to see what it needs."],
+      ["menu-memory", "Memory", "Review your saved answers",
+        "Find your active resume, form answers, sending limits and blocked companies.",
+        "Tracks how often an approved answer is reused.",
+        "Check your limits, search settings or pause automated runs."]
     ],
     settings: [
-      {
-        label: "Reports",
-        img: "assets/images/screen-reports.webp",
-        title: "Honest progress at a glance",
-        desc: "View emails sent, confirmed applications, jobs found, HR contacts, and daily activity trends over the last 7 days.",
-        auto: "Keeps preview checks strictly separate from confirmed live submissions.",
-        control: "Refresh anytime to track real momentum week by week.",
-      },
-      {
-        label: "Workspace",
-        img: "assets/images/screen-settings-server.webp",
-        title: "Connect to your private workspace",
-        desc: "Your hosted NextRole workspace links securely to this app with built-in update notifications right in Settings. (Workspace address blurred for privacy.)",
-        auto: "Verifies your connection automatically and keeps your workspace isolated.",
-        control: "Disconnect, update the app, or check connection status anytime.",
-      },
-      {
-        label: "Accounts",
-        img: "assets/images/screen-linked-accounts.webp",
-        title: "Choose which platforms to connect",
-        desc: "See linked status for LinkedIn, Naukri, Indeed, Glassdoor, Gmail, WhatsApp, and Telegram alongside your safety policy. (Personal email blurred for privacy.)",
-        auto: "Keeps sessions private inside your dedicated workspace.",
-        control: "Toggle or disconnect any platform whenever you want without disturbing the rest.",
-      },
-      {
-        label: "Preferences",
-        img: "assets/images/screen-ai-keys.webp",
-        title: "Flexible smart-assistant options",
-        desc: "Switch preferences or update optional service keys right from Settings, with no technical setup or restarts needed.",
-        auto: "Hides saved keys safely and alerts you immediately if anything needs attention.",
-        control: "Bring your own optional keys or let your hosted workspace handle the defaults.",
-      },
-      {
-        label: "Phone alerts",
-        img: "assets/images/screen-phone-alerts.webp",
-        title: "Instant alerts when you're needed",
-        desc: "Receive timely notifications on your phone whenever NextRole hits a login screen, security check, or new application question.",
-        auto: "Delivers high-priority prompts right away and retries quietly if your signal drops.",
-        control: "Send a quick test alert anytime to confirm notifications arrive.",
-      },
-    ],
+      ["reports", "Reports", "See the week in numbers",
+        "Review jobs found, recruiter emails and confirmed applications.",
+        "Separates previews from live submissions.",
+        "Refresh the report to check activity over the last seven days."],
+      ["settings-server", "Workspace", "Connect your private workspace",
+        "Enter the connection details for the workspace we manage for you.",
+        "Checks your connection and lets you know about updates.",
+        "Check the connection, update or disconnect the app."],
+      ["linked-accounts", "Accounts", "Choose linked accounts",
+        "Check the status of your job boards, email and messaging accounts.",
+        "Shows which accounts are linked and which need attention.",
+        "Connect or disconnect each platform separately."],
+      ["ai-keys", "Preferences", "Review assistant preferences",
+        "Find your assistant settings and application limits together.",
+        "Uses your workspace defaults and hides saved credentials.",
+        "Check the safety policy and adjust your preferences."],
+      ["phone-alerts", "Phone alerts", "Know when to step in",
+        "Get an alert for a sign-in, security check or new application question.",
+        "Sends a prompt to your phone when a task needs your attention.",
+        "Set up notifications and test them from the app."]
+    ]
   };
 
-  const tabBtns = [...document.querySelectorAll(".tour-tab")];
-  const tourImg = document.getElementById("tour-image");
-  const tourTitle = document.getElementById("tour-title");
-  const tourDesc = document.getElementById("tour-desc");
-  const tourAuto = document.getElementById("tour-auto");
-  const tourControl = document.getElementById("tour-control");
-  const tourThumbs = document.getElementById("tour-thumbs");
-  const prevBtn = document.getElementById("tour-prev");
-  const nextBtn = document.getElementById("tour-next");
+  const screens = Object.values(groups).flat();
+  const path = key => "assets/images/screen-" + key + ".webp?v=2";
+  const viewer = $("#viewer");
+  const viewerImage = $("img", viewer);
+  function enlarge(src, title) {
+    viewerImage.src = src;
+    viewerImage.alt = title;
+    $("#viewer-title").textContent = title;
+    viewer.showModal();
+    $(".viewer-scroll").scrollTop = 0;
+  }
+  $(".circle", viewer).addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+  all("[data-enlarge]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    enlarge(link.href, $("img", link).alt);
+  }));
 
-  let activeGroup = "discover";
-  let activeIdx = 0;
-
-  function renderTour() {
-    const items = TOUR_GROUPS[activeGroup];
-    const item = items[activeIdx];
-    tourImg.src = item.img;
-    tourImg.alt = item.title;
-    tourTitle.textContent = item.title;
-    tourDesc.textContent = item.desc;
-    tourAuto.textContent = item.auto;
-    tourControl.textContent = item.control;
-
-    tourThumbs.innerHTML = "";
-    items.forEach((it, idx) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "thumb-btn" + (idx === activeIdx ? " active" : "");
-      b.setAttribute("aria-label", `Show ${it.label} screen`);
-      b.innerHTML = `<img src="${it.img}" alt="" loading="lazy"><span>${it.label}</span>`;
-      b.addEventListener("click", () => {
-        activeIdx = idx;
-        renderTour();
-      });
-      tourThumbs.appendChild(b);
-    });
+  function changeImage(img, key, alt) {
+    const next = path(key);
+    img.alt = alt;
+    if (img.getAttribute("src") === next) return;
+    img.onload = () => {
+      if (!reducedMotion.matches) {
+        img.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 280 });
+      }
+    };
+    img.src = next;
   }
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeGroup = btn.dataset.group;
-      activeIdx = 0;
-      tabBtns.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", String(on));
-      });
-      renderTour();
-    });
+  const stage = $(".showcase");
+  const device = $(".device");
+  const motion = $(".device-motion");
+  const heroImage = $("img", device);
+  const previews = all(".preview");
+  previews.forEach(button => button.addEventListener("click", () => {
+    const key = button.getAttribute("aria-pressed") === "true" ? "home" : button.dataset.screen;
+    const [, label, title] = screens.find(([id]) => id === key);
+    previews.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.screen === key)));
+    device.dataset.screen = key;
+    device.setAttribute("aria-label", "Enlarge the " + label + " screen");
+    stage.classList.toggle("selected", key !== "home");
+    changeImage(heroImage, key, title);
+  }));
+  device.addEventListener("click", () => enlarge(heroImage.src, heroImage.alt));
+  stage.addEventListener("pointermove", event => {
+    if (reducedMotion.matches || event.pointerType !== "mouse") return;
+    const box = stage.getBoundingClientRect();
+    motion.style.setProperty("--dx", ((event.clientX - box.left) / box.width - .5) * 20 + "px");
+    motion.style.setProperty("--dy", ((event.clientY - box.top) / box.height - .5) * 20 + "px");
+  });
+  stage.addEventListener("pointerleave", () => {
+    motion.style.removeProperty("--dx");
+    motion.style.removeProperty("--dy");
   });
 
-  if (prevBtn && nextBtn) {
-    prevBtn.addEventListener("click", () => {
-      const len = TOUR_GROUPS[activeGroup].length;
-      activeIdx = (activeIdx - 1 + len) % len;
-      renderTour();
+  const tabs = all(".tour-tab");
+  const thumbs = $("#tour-thumbs");
+  const tourImage = $("#tour-image");
+  const stagePanel = $("#tour-stage");
+  const lastScreen = new Map();
+  let current = 0;
+  let group;
+  function showScreen(index) {
+    current = (index + screens.length) % screens.length;
+    const data = screens[current];
+    const [key, label, title, desc, auto, control] = data;
+    const next = Object.keys(groups).find(name => groups[name].includes(data));
+    lastScreen.set(next, current);
+    if (group !== next) {
+      group = next;
+      tabs.forEach(tab => {
+        const selected = tab.dataset.group === group;
+        tab.classList.toggle("active", selected);
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected) stagePanel.setAttribute("aria-labelledby", tab.id);
+      });
+      thumbs.replaceChildren(...groups[group].map(item => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "thumb-btn";
+        const mini = new Image();
+        mini.loading = "lazy";
+        mini.alt = "";
+        mini.src = path(item[0]);
+        button.append(mini, item[1]);
+        button.addEventListener("click", () => showScreen(screens.indexOf(item)));
+        return button;
+      }));
+    }
+    all("button", thumbs).forEach((button, i) => {
+      const selected = groups[group][i] === data;
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("active", selected);
     });
-    nextBtn.addEventListener("click", () => {
-      const len = TOUR_GROUPS[activeGroup].length;
-      activeIdx = (activeIdx + 1) % len;
-      renderTour();
-    });
+    changeImage(tourImage, key, title);
+    $(".tour-zoom").setAttribute("aria-label", "Enlarge " + label + " screenshot");
+    $("#tour-title").textContent = title;
+    $("#tour-desc").textContent = desc;
+    $("#tour-auto").textContent = auto;
+    $("#tour-control").textContent = control;
+    $("#tour-count").textContent = (current + 1) + " / " + screens.length;
   }
 
-  renderTour();
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      const name = tab.dataset.group;
+      showScreen(lastScreen.get(name) ?? screens.indexOf(groups[name][0]));
+    });
+    tab.addEventListener("keydown", event => {
+      const target = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      const next = tabs[(target + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+  $("#tour-prev").addEventListener("click", () => showScreen(current - 1));
+  $("#tour-next").addEventListener("click", () => showScreen(current + 1));
+  const zoom = $(".tour-zoom");
+  zoom.addEventListener("click", () => enlarge(tourImage.src, tourImage.alt));
+  let touch;
+  let swiped = false;
+  zoom.addEventListener("touchstart", event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+    swiped = false;
+  }, { passive: true });
+  zoom.addEventListener("touchend", event => {
+    if (!touch) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      swiped = true;
+      showScreen(current + (dx > 0 ? -1 : 1));
+    }
+    touch = null;
+  }, { passive: true });
+  zoom.addEventListener("click", event => {
+    if (swiped && event.detail) event.stopImmediatePropagation();
+    swiped = false;
+  }, true);
+  showScreen(0);
 })();
