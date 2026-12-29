@@ -3,11 +3,12 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
   const header = $("#site-header");
   const nav = $("#site-nav");
   const menu = $(".menu-toggle");
-  const links = all("a", nav);
-  const sections = links.map(link => $(link.hash));
+  const navLinks = all("a", nav);
+  const navSections = navLinks.map(link => $(link.hash));
 
   function setMenu(open) {
     nav.classList.toggle("open", open);
@@ -18,8 +19,9 @@
   menu.addEventListener("click", () => {
     const open = !nav.classList.contains("open");
     setMenu(open);
-    if (open) links[0].focus();
+    if (open && navLinks[0]) navLinks[0].focus();
   });
+  navLinks.forEach(link => link.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
       setMenu(false);
@@ -27,110 +29,70 @@
     }
   });
   document.addEventListener("click", event => {
-    if (nav.classList.contains("open") && !menu.contains(event.target)) setMenu(false);
+    if (nav.classList.contains("open") && !header.contains(event.target)) setMenu(false);
   });
-  document.addEventListener("focusin", event => {
-    if (!header.contains(event.target) && nav.classList.contains("open")) setMenu(false);
-  });
-  matchMedia("(max-width: 940px)").addEventListener("change", () => setMenu(false));
-  let frame;
-  function markLocation() {
-    frame = null;
-    header.classList.toggle("solid", scrollY > 16);
-    const line = header.offsetHeight + 36;
-    sections.forEach((section, i) => {
+  matchMedia("(max-width: 960px)").addEventListener("change", () => setMenu(false));
+
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    header.classList.toggle("solid", scrollY > 10);
+    const line = header.offsetHeight + 48;
+    navSections.forEach((section, i) => {
+      if (!section) return;
       const { top, bottom } = section.getBoundingClientRect();
-      if (top <= line && bottom > line) links[i].setAttribute("aria-current", "location");
-      else links[i].removeAttribute("aria-current");
+      if (top <= line && bottom > line) navLinks[i].setAttribute("aria-current", "location");
+      else navLinks[i].removeAttribute("aria-current");
     });
   }
   window.addEventListener("scroll", () => {
-    if (!frame) frame = requestAnimationFrame(markLocation);
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
   }, { passive: true });
-  markLocation();
+  onScroll();
 
-  const chart = $(".chart");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        chart.classList.add("in-view");
-        observer.disconnect();
+  // Quiet scroll reveals on selected beats (never hides content if IO unavailable or reduced motion).
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const reveals = all("[data-reveal]");
+    const revIO = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("is-pending");
+          revIO.unobserve(entry.target);
+        }
       }
-    }, { threshold: .25 });
-    observer.observe(chart);
-  }
-
-  const video = $("#demo-video");
-  const chapters = all(".chapter-btn");
-  const speed = $("#speed");
-  const cover = $(".play-cover");
-  const message = $("#video-message");
-  let activeChapter = -1;
-  function syncChapters() {
-    const index = chapters.reduce((active, button, i) =>
-      video.currentTime + .015 >= Number(button.dataset.time) ? i : active, 0);
-    const start = Number(chapters[index].dataset.time);
-    const end = Number(chapters[index + 1]?.dataset.time || video.duration);
-    const ratio = end > start ? (video.currentTime - start) / (end - start) : 0;
-    chapters[index].style.setProperty("--progress", Math.min(1, Math.max(0, ratio)));
-    if (index === activeChapter) return;
-    activeChapter = index;
-    chapters.forEach((button, i) => {
-      button.classList.toggle("active", i === index);
-      if (i === index) button.setAttribute("aria-current", "true");
-      else button.removeAttribute("aria-current");
+    }, { threshold: 0.14 });
+    reveals.forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) {
+        el.classList.add("is-pending");
+        revIO.observe(el);
+      }
     });
   }
-  async function play(time) {
-    message.textContent = "";
-    try {
-      if (time !== undefined) video.currentTime = time;
-      await video.play();
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        message.textContent = "Playback couldn’t start. Try the player controls or reload the page.";
-        cover.hidden = true;
-      }
-    }
-  }
-  cover.addEventListener("click", () => {
-    play();
-    video.focus({ preventScroll: true });
-  });
-  all(".watch").forEach(link => link.addEventListener("click", event => {
-    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) play();
-  }));
-  chapters.forEach(button => button.addEventListener("click", () => {
-    play(Number(button.dataset.time));
-    const rect = video.getBoundingClientRect();
-    if (rect.top < header.offsetHeight || rect.bottom > innerHeight) {
-      video.scrollIntoView({ block: "center" });
-    }
-  }));
-  speed.addEventListener("change", () => {
-    video.defaultPlaybackRate = video.playbackRate = Number(speed.value);
-  });
-  video.addEventListener("ratechange", () => {
-    const value = String(video.playbackRate);
-    if (![...speed.options].some(option => option.value === value)) {
-      speed.add(new Option(value + "×", value));
-    }
-    speed.value = value;
-  });
-  video.addEventListener("play", () => {
-    cover.hidden = true;
-    message.textContent = "";
-  });
-  video.addEventListener("ended", () => { cover.hidden = false; });
-  video.addEventListener("error", () => {
-    message.textContent = "The demo couldn’t load. Check your connection and reload the page.";
-    cover.hidden = true;
-  });
-  video.addEventListener("timeupdate", syncChapters);
-  video.addEventListener("seeked", syncChapters);
-  syncChapters();
 
-  // Keep the actual captures and their descriptions together.
+  // Lightbox viewer for phone screenshots.
+  const viewer = $("#viewer");
+  const viewerImage = $("img", viewer);
+  const viewerTitle = $("#viewer-title");
+  function enlarge(src, title) {
+    viewerImage.src = src;
+    viewerImage.alt = title;
+    viewerTitle.textContent = title;
+    viewer.showModal();
+    $(".viewer-scroll").scrollTop = 0;
+  }
+  $(".circle", viewer).addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+  all("[data-enlarge]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    enlarge(link.href, $("img", link).alt);
+  }));
+
+  // 19 real privacy-masked Android screens.
   const groups = {
     discover: [
       ["search-boards", "Boards", "Search across five job boards",
@@ -139,7 +101,7 @@
         "Choose which boards to include. Preview the results before applying."],
       ["search-career", "Career sites", "Look on company sites",
         "Check employers’ career pages for openings that match your search.",
-        "Collects listings from company sites and adds them to your jobs list.",
+        "Collects verified application links, including localized Personio pages, and flags redirects to jobs lists.",
         "Enter companies yourself or use your contacts. A scan doesn’t send applications."],
       ["search-posts", "Hiring posts", "Find roles in hiring posts",
         "Look for recent recruiter posts about your target role.",
@@ -162,18 +124,18 @@
       ["jobs-all", "All jobs", "Follow each role by stage",
         "Track drafts, reviews, emails, applications and closed listings in one place.",
         "Ranks matches against your resume and groups repeated listings.",
-        "Filter by stage, select several jobs together or open a single role."],
+        "Filter by stage, collapse low-fit roles, or open a single listing."],
       ["jobs-ready", "Ready", "Review your strongest matches",
         "See which roles are ready and which still need an employer link or a step on your phone.",
         "Checks role fit, location and available application routes.",
-        "Review the job and choose between a preview and a live submission."],
+        "Review the job and choose preview, live apply, or WebView Copilot."],
       ["jobs-review", "Needs review", "Answer a new question",
         "Read the employer’s wording before you respond.",
-        "Pauses the application and keeps approved answers for similar forms.",
-        "Supply your own salary, visa and work eligibility answers."],
+        "Pauses the application and saves approved answers into Memory Vault for similar forms.",
+        "Supply your own salary, consent, visa and work eligibility answers."],
       ["jobs-applied", "Applied", "Check the confirmation",
         "See the jobs where the employer confirmed your application.",
-        "Records the confirmation to help avoid a second application or follow-up email.",
+        "Records the receipt to prevent duplicate applications or follow-up emails.",
         "Open a role to check its confirmation details."]
     ],
     control: [
@@ -190,133 +152,255 @@
         "Summarizes results and connected account status.",
         "Expand a held item to see what it needs."],
       ["menu-memory", "Memory", "Review your saved answers",
-        "Find your active resume, form answers, sending limits and blocked companies.",
-        "Tracks how often an approved answer is reused.",
+        "Find your active resume, Document Vault, Master Profile Prompt, saved answers, and sending limits.",
+        "Tracks how often an approved answer is reused across forms.",
         "Check your limits, search settings or pause automated runs."]
     ],
     settings: [
       ["reports", "Reports", "See the week in numbers",
-        "Review jobs found, recruiter emails and confirmed applications.",
+        "Review conversion funnel, recruiter emails and confirmed applications.",
         "Separates previews from live submissions.",
         "Refresh the report to check activity over the last seven days."],
       ["settings-server", "Workspace", "Connect your private workspace",
         "Enter the connection details for the workspace we manage for you.",
-        "Checks your connection and lets you know about updates.",
+        "Checks your connection and notifies you when a signed APK update ships.",
         "Check the connection, update or disconnect the app."],
-      ["linked-accounts", "Accounts", "Choose linked accounts",
-        "Check the status of your job boards, email and messaging accounts.",
-        "Shows which accounts are linked and which need attention.",
+      ["linked-accounts", "Accounts", "Sign in inside NextRole",
+        "Connect LinkedIn, Naukri and Indeed directly in the app — no VNC window required.",
+        "Saves the session in your workspace profile and clears stale login blocks.",
         "Connect or disconnect each platform separately."],
-      ["ai-keys", "Preferences", "Review assistant preferences",
-        "Find your assistant settings and application limits together.",
-        "Uses your workspace defaults and hides saved credentials.",
-        "Check the safety policy and adjust your preferences."],
+      ["ai-keys", "AI provider", "Bring your own AI key",
+        "Choose OpenAI, Gemini, Grok (xAI) or Groq for Master Profile Prompt answers.",
+        "Stores keys write-only on your workspace server and never echoes them back.",
+        "Switch providers, pick a model, and adjust safety limits."],
       ["phone-alerts", "Phone alerts", "Know when to step in",
         "Get an alert for a sign-in, security check or new application question.",
         "Sends a prompt to your phone when a task needs your attention.",
         "Set up notifications and test them from the app."]
     ]
   };
-
   const screens = Object.values(groups).flat();
-  const path = key => "assets/images/screen-" + key + ".webp?v=2";
-  const viewer = $("#viewer");
-  const viewerImage = $("img", viewer);
-  function enlarge(src, title) {
-    viewerImage.src = src;
-    viewerImage.alt = title;
-    $("#viewer-title").textContent = title;
-    viewer.showModal();
-    $(".viewer-scroll").scrollTop = 0;
+  const screenPath = key => "assets/images/screen-" + key + ".webp?v=2";
+
+  // Hero phone switcher (upright clean screen, zero overlapping badges).
+  const heroBtn = $(".phone-frame");
+  const heroImg = $("img", heroBtn);
+  const heroChips = all("[data-hero-screen]");
+  heroChips.forEach(chip => chip.addEventListener("click", () => {
+    const key = chip.dataset.heroScreen;
+    const found = screens.find(([id]) => id === key);
+    if (!found) return;
+    heroChips.forEach(c => {
+      const on = c === chip;
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-pressed", String(on));
+    });
+    heroImg.style.opacity = "0.55";
+    heroImg.onload = () => { heroImg.style.opacity = "1"; };
+    heroImg.src = screenPath(key);
+    heroImg.alt = found[2];
+    heroBtn.setAttribute("aria-label", "Enlarge the " + found[1] + " screen");
+  }));
+  heroBtn.addEventListener("click", () => enlarge(heroImg.src, heroImg.alt));
+
+  // Interactive Master Profile Prompt grounding sample (clearly labeled as local sample).
+  const samples = {
+    challenge: {
+      ok: true,
+      pill: "Answered",
+      mode: "synthesized · 90% confidence",
+      answer: "I migrated four production services to Amazon EKS using Terraform modules, keeping deployments repeatable across staging and production.",
+      quote: "Source quote: “Migrated 4 production services to Amazon EKS with Terraform”"
+    },
+    notice: {
+      ok: true,
+      pill: "Answered",
+      mode: "mapped · 95% confidence",
+      answer: "15–30 days",
+      quote: "Source quote: “Notice period: 30 days, negotiable” (matched exact option verbatim)"
+    },
+    consent: {
+      ok: false,
+      pill: "Needs you",
+      mode: "hard-gated in code · LLM skipped",
+      answer: "Consent checkboxes never auto-fill. This pauses for your tap on Review before continuing.",
+      quote: "Blocked by safety rule: consent & declaration checkbox"
+    },
+    currency: {
+      ok: false,
+      pill: "Needs you",
+      mode: "abstained · missing unit",
+      answer: "Expected CTC currency (USD) is not specified in your Master Profile Prompt. NextRole refuses to invent exchange rates.",
+      quote: "Profile lists INR only — answer once to remember for similar roles"
+    }
+  };
+  let activeQ = "challenge";
+  let activeProvider = "Gemini";
+  const qaStatus = $("#qa-status");
+  const qaMode = $("#qa-mode");
+  const qaAnswer = $("#qa-answer");
+  const qaQuote = $("#qa-quote");
+  function renderQaSample() {
+    const s = samples[activeQ];
+    qaStatus.textContent = s.pill;
+    qaStatus.className = "status-pill " + (s.ok ? "ok" : "hold");
+    qaMode.textContent = s.ok ? s.mode + " · " + activeProvider : s.mode;
+    qaAnswer.textContent = s.answer;
+    qaQuote.textContent = s.quote;
   }
-  $(".circle", viewer).addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", event => {
-    if (event.target === viewer) viewer.close();
-  });
-  all("[data-enlarge]").forEach(link => link.addEventListener("click", event => {
-    event.preventDefault();
-    enlarge(link.href, $("img", link).alt);
+  all(".q-btn").forEach(btn => btn.addEventListener("click", () => {
+    activeQ = btn.dataset.q;
+    all(".q-btn").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+    renderQaSample();
+  }));
+  all("[data-provider]").forEach(btn => btn.addEventListener("click", () => {
+    activeProvider = btn.dataset.provider;
+    all("[data-provider]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    renderQaSample();
   }));
 
-  function changeImage(img, key, alt) {
-    const next = path(key);
-    img.alt = alt;
-    if (img.getAttribute("src") === next) return;
-    img.onload = () => {
-      if (!reducedMotion.matches) {
-        img.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 280 });
+  // 4-step workflow paired with sticky phone preview.
+  const stepCards = all(".step-card");
+  const stageImg = $("#stage-image");
+  const stageZoom = $("#stage-zoom");
+  function activateStep(card) {
+    stepCards.forEach(c => {
+      const on = c === card;
+      c.classList.toggle("active", on);
+      $(".step-trigger", c).setAttribute("aria-pressed", String(on));
+    });
+    const nextSrc = "assets/images/" + card.dataset.stepImg;
+    if (stageImg.getAttribute("src") !== nextSrc) {
+      stageImg.style.opacity = "0.55";
+      stageImg.onload = () => { stageImg.style.opacity = "1"; };
+      stageImg.src = nextSrc;
+      stageImg.alt = card.dataset.stepAlt;
+    }
+  }
+  stepCards.forEach(card => {
+    $(".step-trigger", card).addEventListener("click", () => activateStep(card));
+  });
+  stageZoom.addEventListener("click", () => enlarge(stageImg.src, stageImg.alt));
+  if ("IntersectionObserver" in window && matchMedia("(min-width: 961px)").matches) {
+    const stepIO = new IntersectionObserver(entries => {
+      const visible = entries.find(e => e.isIntersecting);
+      if (visible) activateStep(visible.target);
+    }, { rootMargin: "-35% 0px -45% 0px", threshold: 0 });
+    stepCards.forEach(card => stepIO.observe(card));
+  }
+
+  // Walkthrough video player & chapters.
+  const video = $("#demo-video");
+  const chapters = all(".chapter-btn");
+  const speed = $("#speed");
+  const cover = $(".play-cover");
+  const message = $("#video-message");
+  let activeChapter = -1;
+  function syncChapters() {
+    const index = chapters.reduce((active, button, i) =>
+      video.currentTime + 0.015 >= Number(button.dataset.time) ? i : active, 0);
+    const start = Number(chapters[index].dataset.time);
+    const end = Number(chapters[index + 1]?.dataset.time || video.duration);
+    const ratio = end > start ? (video.currentTime - start) / (end - start) : 0;
+    chapters[index].style.setProperty("--progress", Math.min(1, Math.max(0, ratio)));
+    if (index === activeChapter) return;
+    activeChapter = index;
+    chapters.forEach((button, i) => {
+      button.classList.toggle("active", i === index);
+      if (i === index) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  }
+  async function playVideo(time) {
+    message.textContent = "";
+    try {
+      if (time !== undefined) video.currentTime = time;
+      await video.play();
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        message.textContent = "Playback could not start. Try the player controls or reload the page.";
+        cover.hidden = true;
       }
-    };
-    img.src = next;
+    }
   }
-
-  const stage = $(".showcase");
-  const device = $(".device");
-  const motion = $(".device-motion");
-  const heroImage = $("img", device);
-  const previews = all(".preview");
-  previews.forEach(button => button.addEventListener("click", () => {
-    const key = button.getAttribute("aria-pressed") === "true" ? "home" : button.dataset.screen;
-    const [, label, title] = screens.find(([id]) => id === key);
-    previews.forEach(item => item.setAttribute("aria-pressed", String(item.dataset.screen === key)));
-    device.dataset.screen = key;
-    device.setAttribute("aria-label", "Enlarge the " + label + " screen");
-    stage.classList.toggle("selected", key !== "home");
-    changeImage(heroImage, key, title);
+  cover.addEventListener("click", () => {
+    playVideo();
+    video.focus({ preventScroll: true });
+  });
+  all(".watch").forEach(link => link.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) playVideo();
   }));
-  device.addEventListener("click", () => enlarge(heroImage.src, heroImage.alt));
-  stage.addEventListener("pointermove", event => {
-    if (reducedMotion.matches || event.pointerType !== "mouse") return;
-    const box = stage.getBoundingClientRect();
-    motion.style.setProperty("--dx", ((event.clientX - box.left) / box.width - .5) * 20 + "px");
-    motion.style.setProperty("--dy", ((event.clientY - box.top) / box.height - .5) * 20 + "px");
+  chapters.forEach(button => button.addEventListener("click", () => {
+    playVideo(Number(button.dataset.time));
+  }));
+  speed.addEventListener("change", () => {
+    video.defaultPlaybackRate = video.playbackRate = Number(speed.value);
   });
-  stage.addEventListener("pointerleave", () => {
-    motion.style.removeProperty("--dx");
-    motion.style.removeProperty("--dy");
+  video.addEventListener("play", () => {
+    cover.hidden = true;
+    message.textContent = "";
   });
+  video.addEventListener("ended", () => { cover.hidden = false; });
+  video.addEventListener("error", () => {
+    message.textContent = "The demo video could not load. Check your connection and reload.";
+    cover.hidden = true;
+  });
+  video.addEventListener("timeupdate", syncChapters);
+  video.addEventListener("seeked", syncChapters);
+  syncChapters();
 
+  // 19-screen App Tour tabs, thumbnails, swipe & keyboard.
   const tabs = all(".tour-tab");
   const thumbs = $("#tour-thumbs");
-  const tourImage = $("#tour-image");
-  const stagePanel = $("#tour-stage");
+  const tourImg = $("#tour-image");
+  const tourPanel = $("#tour-stage");
   const lastScreen = new Map();
   let current = 0;
-  let group;
+  let currentGroup;
   function showScreen(index) {
     current = (index + screens.length) % screens.length;
     const data = screens[current];
     const [key, label, title, desc, auto, control] = data;
-    const next = Object.keys(groups).find(name => groups[name].includes(data));
-    lastScreen.set(next, current);
-    if (group !== next) {
-      group = next;
+    const nextGroup = Object.keys(groups).find(name => groups[name].includes(data));
+    lastScreen.set(nextGroup, current);
+    if (currentGroup !== nextGroup) {
+      currentGroup = nextGroup;
       tabs.forEach(tab => {
-        const selected = tab.dataset.group === group;
+        const selected = tab.dataset.group === currentGroup;
         tab.classList.toggle("active", selected);
         tab.setAttribute("aria-selected", String(selected));
         tab.tabIndex = selected ? 0 : -1;
-        if (selected) stagePanel.setAttribute("aria-labelledby", tab.id);
+        if (selected) tourPanel.setAttribute("aria-labelledby", tab.id);
       });
-      thumbs.replaceChildren(...groups[group].map(item => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "thumb-btn";
+      thumbs.replaceChildren(...groups[currentGroup].map(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "thumb-btn";
         const mini = new Image();
         mini.loading = "lazy";
         mini.alt = "";
-        mini.src = path(item[0]);
-        button.append(mini, item[1]);
-        button.addEventListener("click", () => showScreen(screens.indexOf(item)));
-        return button;
+        mini.src = screenPath(item[0]);
+        btn.append(mini, item[1]);
+        btn.addEventListener("click", () => showScreen(screens.indexOf(item)));
+        return btn;
       }));
     }
-    all("button", thumbs).forEach((button, i) => {
-      const selected = groups[group][i] === data;
-      button.setAttribute("aria-pressed", String(selected));
-      button.classList.toggle("active", selected);
+    all("button", thumbs).forEach((btn, i) => {
+      const selected = groups[currentGroup][i] === data;
+      btn.setAttribute("aria-pressed", String(selected));
+      btn.classList.toggle("active", selected);
     });
-    changeImage(tourImage, key, title);
+    const nextSrc = screenPath(key);
+    tourImg.alt = title;
+    if (tourImg.getAttribute("src") !== nextSrc) tourImg.src = nextSrc;
     $(".tour-zoom").setAttribute("aria-label", "Enlarge " + label + " screenshot");
     $("#tour-title").textContent = title;
     $("#tour-desc").textContent = desc;
@@ -324,7 +408,6 @@
     $("#tour-control").textContent = control;
     $("#tour-count").textContent = (current + 1) + " / " + screens.length;
   }
-
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => {
       const name = tab.dataset.group;
@@ -341,27 +424,44 @@
   });
   $("#tour-prev").addEventListener("click", () => showScreen(current - 1));
   $("#tour-next").addEventListener("click", () => showScreen(current + 1));
-  const zoom = $(".tour-zoom");
-  zoom.addEventListener("click", () => enlarge(tourImage.src, tourImage.alt));
-  let touch;
+  const tourZoom = $(".tour-zoom");
+  let touchStart = null;
   let swiped = false;
-  zoom.addEventListener("touchstart", event => {
-    touch = event.touches.length === 1 ? event.touches[0] : null;
+  tourZoom.addEventListener("touchstart", e => {
+    touchStart = e.touches.length === 1 ? e.touches[0] : null;
     swiped = false;
   }, { passive: true });
-  zoom.addEventListener("touchend", event => {
-    if (!touch) return;
-    const dx = event.changedTouches[0].clientX - touch.clientX;
-    const dy = event.changedTouches[0].clientY - touch.clientY;
+  tourZoom.addEventListener("touchend", e => {
+    if (!touchStart) return;
+    const dx = e.changedTouches[0].clientX - touchStart.clientX;
+    const dy = e.changedTouches[0].clientY - touchStart.clientY;
     if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
       swiped = true;
       showScreen(current + (dx > 0 ? -1 : 1));
     }
-    touch = null;
+    touchStart = null;
   }, { passive: true });
-  zoom.addEventListener("click", event => {
-    if (swiped && event.detail) event.stopImmediatePropagation();
+  tourZoom.addEventListener("click", e => {
+    if (swiped && e.detail) {
+      swiped = false;
+      return;
+    }
     swiped = false;
-  }, true);
+    enlarge(tourImg.src, tourImg.alt);
+  });
   showScreen(0);
+
+  // Copy APK SHA-256 checksum.
+  const copyBtn = $("#copy-sha");
+  const copyLabel = $("#copy-label");
+  copyBtn.addEventListener("click", async () => {
+    const sha = $("#apk-sha").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(sha);
+      copyLabel.textContent = "Copied";
+      setTimeout(() => { copyLabel.textContent = "Copy"; }, 1800);
+    } catch {
+      copyLabel.textContent = "Select text";
+    }
+  });
 })();
