@@ -31,7 +31,7 @@
   document.addEventListener("click", event => {
     if (nav.classList.contains("open") && !header.contains(event.target)) setMenu(false);
   });
-  matchMedia("(max-width: 960px)").addEventListener("change", () => setMenu(false));
+  matchMedia("(max-width: 1024px)").addEventListener("change", () => setMenu(false));
 
   let ticking = false;
   function onScroll() {
@@ -289,7 +289,7 @@
     $(".step-trigger", card).addEventListener("click", () => activateStep(card));
   });
   stageZoom.addEventListener("click", () => enlarge(stageImg.src, stageImg.alt));
-  if ("IntersectionObserver" in window && matchMedia("(min-width: 961px)").matches) {
+  if ("IntersectionObserver" in window && matchMedia("(min-width: 1025px)").matches) {
     const stepIO = new IntersectionObserver(entries => {
       const visible = entries.find(e => e.isIntersecting);
       if (visible) activateStep(visible.target);
