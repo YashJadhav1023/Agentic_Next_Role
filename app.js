@@ -201,8 +201,17 @@
       c.classList.toggle("active", on);
       c.setAttribute("aria-pressed", String(on));
     });
+    heroBtn.dataset.screen = key;
     swapPreviewImage(heroImg, screenPath(key), found[2]);
     heroBtn.setAttribute("aria-label", "Enlarge the " + found[1] + " screen");
+  }));
+  heroChips.forEach((chip, i) => chip.addEventListener("keydown", event => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = heroChips[(i + step + heroChips.length) % heroChips.length];
+    next.focus();
+    next.click();
   }));
   heroBtn.addEventListener("click", () => enlarge(heroImg.src, heroImg.alt, heroBtn));
 
