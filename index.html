@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NextRole | Job search verified to confirmation</title>
   <meta name="description" content="Android job-search assistant with in-app LinkedIn, Naukri and Indeed sign-in, a reviewed Master Profile Prompt with bring-your-own AI key, verified career links, and employer receipt matching.">
-  <meta name="theme-color" content="#f5f6f3">
+  <meta name="theme-color" content="#f5f7fa">
   <link rel="canonical" href="https://yashjadhav1023.github.io/Agentic_Next_Role/">
   <meta property="og:title" content="NextRole | Job search verified to confirmation">
   <meta property="og:description" content="Sign in inside the app, fill applications from your reviewed Master Profile Prompt, and track employer-confirmed applications on Android.">
@@ -15,8 +15,8 @@
   <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/images/summit.webp" as="image">
   <link rel="preload" href="assets/images/screen-home.webp?v=2" as="image">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="app.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,9 +53,10 @@
         <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
         Download APK
       </a>
-      <button class="menu-toggle circle" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="site-nav">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="site-nav">
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        <span>Menu</span>
       </button>
     </div>
   </header>
@@ -64,28 +65,23 @@
     <!-- 1. Hero: Upright unblocked Android capture, clear offer in 3 seconds -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container hero-grid">
-        <div class="hero-copy" data-enter>
+        <div class="hero-copy">
           <h1 id="hero-heading">Your job search, verified to confirmation.</h1>
-          <p class="hero-lead">NextRole searches job boards and company sites, fills applications from a Master Profile Prompt you review once, lets you sign in inside the Android app, and marks a role Applied only after the employer confirms it.</p>
+          <p class="hero-lead">Search job boards and company sites, fill applications from one profile you review, sign in inside the Android app, and count a role as Applied only after the employer confirms it.</p>
           <div class="actions">
             <a class="btn primary" href="https://github.com/YashJadhav1023/Agentic_job_seeker/releases/download/latest/agentic-job-seeker.apk" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="#i-android"/></svg>
-              Download for Android
+              Download APK
             </a>
             <a class="btn secondary watch" href="#demo">
               <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
               Watch walkthrough
             </a>
           </div>
-          <p class="release-line">
-            <span>Version 1.0.0</span>
-            <span>Build 62912435</span>
-            <span>59.8 MB APK</span>
-            <span>Updated 29 Dec 2026</span>
-          </p>
+          <p class="release-line">Version 1.0.0 &middot; Build 62912435 &middot; 59.8 MB APK &middot; Updated 30 Dec 2026</p>
         </div>
 
-        <div class="hero-media" data-enter>
+        <div class="hero-media">
           <div class="phone-stage">
             <button class="phone-frame" type="button" data-screen="home" aria-label="Enlarge the NextRole Home screen">
               <span class="phone-glass">
@@ -94,7 +90,7 @@
             </button>
             <div class="hero-switch" role="group" aria-label="Switch preview screen">
               <button type="button" class="switch-chip active" data-hero-screen="home" aria-pressed="true">Home</button>
-              <button type="button" class="switch-chip" data-hero-screen="jobs-ready" aria-pressed="false">Ready matches</button>
+              <button type="button" class="switch-chip" data-hero-screen="jobs-ready" aria-pressed="false">Ready</button>
               <button type="button" class="switch-chip" data-hero-screen="jobs-applied" aria-pressed="false">Confirmed</button>
             </div>
           </div>
@@ -120,11 +116,11 @@
     <!-- 3. What's new in Build 62912435 (Dec 30, 2026) -->
     <section id="whats-new" class="section surface-band">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <h2>What changed in build 62912435.</h2>
           <p>Shipped on 30 December 2026. See job matches more clearly in light and dark mode, and keep control while you reset a Workday password.</p>
         </div>
-        <div class="changelog-grid" data-reveal>
+        <div class="changelog-grid">
           <article class="changelog-item">
             <h3>Keep your place in Workday</h3>
             <p>If you choose Forgot Password, NextRole waits while you check your email and reset your password. Return to the same window and sign in to continue.</p>
@@ -156,11 +152,11 @@
     <!-- 4. Interactive Sample: Master Profile Prompt Grounding Tester -->
     <section id="master-prompt" class="section">
       <div class="container split top-align">
-        <div data-reveal>
-          <h2>Grounded answers, not guesses.</h2>
-          <p class="lead">Try a scripted sample of how NextRole’s Master Profile Prompt handles four real form questions. It answers with a source quote when your facts are clear, and stops on consent checkboxes or missing currency.</p>
+        <div>
+          <h2>Grounded answers from your profile.</h2>
+          <p class="lead">Try four sample questions locally. NextRole quotes your profile facts when they exist and pauses for consent checkboxes or missing currency.</p>
           <div class="provider-row" role="group" aria-label="Sample AI provider choice">
-            <span class="field-caption">Configured in Settings (BYOK)</span>
+            <span class="field-caption">AI provider (your own API key in Settings)</span>
             <div class="chip-set">
               <button type="button" class="mini-chip active" data-provider="Gemini" aria-pressed="true">Gemini</button>
               <button type="button" class="mini-chip" data-provider="OpenAI" aria-pressed="false">OpenAI</button>
@@ -168,20 +164,20 @@
               <button type="button" class="mini-chip" data-provider="Groq" aria-pressed="false">Groq</button>
             </div>
           </div>
-          <p class="fine">Sample preview runs locally in this page using placeholder candidate facts. Nothing is sent anywhere.</p>
+          <p class="fine">Local preview using placeholder candidate facts. Nothing is sent anywhere.</p>
         </div>
 
-        <div class="prompt-demo" data-reveal>
+        <div class="prompt-demo">
           <div class="demo-questions" role="tablist" aria-label="Sample application questions">
-            <button type="button" class="q-btn active" role="tab" aria-selected="true" data-q="challenge">Describe a cloud challenge you solved</button>
-            <button type="button" class="q-btn" role="tab" aria-selected="false" data-q="notice">Select notice period bracket</button>
-            <button type="button" class="q-btn" role="tab" aria-selected="false" data-q="consent">I agree to be considered for other positions</button>
-            <button type="button" class="q-btn" role="tab" aria-selected="false" data-q="currency">Expected CTC (in USD)</button>
+            <button type="button" id="q-tab-challenge" class="q-btn active" role="tab" aria-selected="true" aria-controls="qa-panel" data-q="challenge">Describe a cloud challenge you solved</button>
+            <button type="button" id="q-tab-notice" class="q-btn" role="tab" aria-selected="false" aria-controls="qa-panel" tabindex="-1" data-q="notice">Select notice period bracket</button>
+            <button type="button" id="q-tab-consent" class="q-btn" role="tab" aria-selected="false" aria-controls="qa-panel" tabindex="-1" data-q="consent">I agree to be considered for other positions</button>
+            <button type="button" id="q-tab-currency" class="q-btn" role="tab" aria-selected="false" aria-controls="qa-panel" tabindex="-1" data-q="currency">Expected CTC (in USD)</button>
           </div>
-          <div class="demo-output" role="tabpanel" aria-live="polite" aria-atomic="true">
+          <div id="qa-panel" class="demo-output" role="tabpanel" aria-labelledby="q-tab-challenge" aria-live="polite" aria-atomic="true">
             <div class="output-meta">
-              <span id="qa-status" class="status-pill ok">Answered</span>
-              <span id="qa-mode">synthesized · 90% confidence · Gemini</span>
+              <span id="qa-status" class="status-tag ok">Answered</span>
+              <span id="qa-mode">Drafted from sample profile &middot; Gemini</span>
             </div>
             <p id="qa-answer" class="output-text">I migrated four production services to Amazon EKS using Terraform modules, keeping deployments repeatable across staging and production.</p>
             <p id="qa-quote" class="output-source">Source quote: “Migrated 4 production services to Amazon EKS with Terraform”</p>
@@ -195,7 +191,7 @@
       <div class="container">
         <div class="section-head">
           <h2>From resume to confirmed receipt.</h2>
-          <p>We host your private workspace. You review the profile, answer only genuine gaps, and control every live send from your phone.</p>
+          <p>Your private workspace runs on a server we manage. Review your profile, answer new questions, and control every live send from your phone.</p>
         </div>
 
         <div class="steps-stage">
@@ -205,7 +201,7 @@
                 <span class="step-num">1</span>
                 <span>
                   <strong>Verify the real posting</strong>
-                  <span class="step-desc">Search five boards, career sites, and hiring posts. NextRole skips expired links and flags vacancies that redirect to a generic jobs list.</span>
+                  <span class="step-desc">Search five job boards, career sites, and hiring posts. NextRole skips expired links and flags vacancies that redirect to a generic jobs list.</span>
                 </span>
               </button>
             </li>
@@ -255,8 +251,8 @@
             <h2>Watch NextRole in action.</h2>
             <p class="night-sub">One-minute narrated walkthrough with English captions. Updated build 62912435 features are listed above.</p>
           </div>
-          <label class="speed">Speed
-            <select id="speed" aria-label="Playback speed">
+          <label class="speed" for="speed">Playback speed
+            <select id="speed">
               <option value="0.75">0.75×</option>
               <option value="1" selected>1×</option>
               <option value="1.25">1.25×</option>
@@ -296,7 +292,7 @@
     <!-- 7. Interactive 19-screen App Tour -->
     <section id="tour" class="section">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head">
           <h2>Explore 19 Android screens.</h2>
           <p>Privacy-masked captures from the app. Swipe on mobile or use arrow keys to move between workflows.</p>
         </div>
@@ -339,9 +335,9 @@
     <!-- 8. Safety & Document Vault Tiers -->
     <section id="safety" class="section surface-band">
       <div class="container split">
-        <div data-reveal>
-          <h2>Hard guardrails in code, not just prompts.</h2>
-          <p class="lead">Preview mode is on by default. Sensitive steps stay blocked or pause for your tap even when autonomous filling is active.</p>
+        <div>
+          <h2>Safety rules built into the app.</h2>
+          <p class="lead">Preview mode is on by default. Sensitive steps stay blocked or pause for your tap, even when auto-fill is active.</p>
           <ul class="safelist">
             <li>
               <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
@@ -361,12 +357,12 @@
               <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
               <div>
                 <h3>KYC, OTP, and consent stay manual</h3>
-                <p>Government IDs, passwords, CAPTCHAs, legal declarations, and visa disclosures are hard-gated. Emails enforce a 60-day cooldown per company.</p>
+                <p>Government IDs, passwords, CAPTCHAs, legal declarations, and visa disclosures always stay manual. Emails enforce a 60-day cooldown per company.</p>
               </div>
             </li>
           </ul>
         </div>
-        <div class="safety-pair" data-reveal>
+        <div class="safety-pair">
           <a href="assets/images/screen-menu-memory.webp?v=2" data-enlarge><img src="assets/images/screen-menu-memory.webp?v=2" loading="lazy" width="720" height="1600" alt="Saved answers and controls for automated runs"></a>
           <a href="assets/images/screen-phone-alerts.webp?v=2" data-enlarge><img src="assets/images/screen-phone-alerts.webp?v=2" loading="lazy" width="720" height="1600" alt="Android alert settings and test notification"></a>
         </div>
@@ -402,9 +398,9 @@
               <tbody>
                 <tr><th scope="row">Company sites</th><td>Saved per employer</td><td>Auto-fill + Copilot</td></tr>
                 <tr><th scope="row">Personio &amp; ATS</th><td>Verified links</td><td>EN/DE form support</td></tr>
-                <tr><th scope="row">LinkedIn</th><td>In-app (no VNC)</td><td>Easy Apply + review</td></tr>
-                <tr><th scope="row">Indeed</th><td>In-app (no VNC)</td><td>Site or Copilot</td></tr>
-                <tr><th scope="row">Naukri</th><td>In-app (no VNC)</td><td>Finish on phone</td></tr>
+                <tr><th scope="row">LinkedIn</th><td>In-app sign-in</td><td>Easy Apply + review</td></tr>
+                <tr><th scope="row">Indeed</th><td>In-app sign-in</td><td>Site or Copilot</td></tr>
+                <tr><th scope="row">Naukri</th><td>In-app sign-in</td><td>Finish on phone</td></tr>
                 <tr><th scope="row">Recruiter email</th><td>Linked Gmail</td><td>60-day cooldown</td></tr>
               </tbody>
             </table>

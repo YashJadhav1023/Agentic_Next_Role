@@ -7,6 +7,7 @@
   const header = $("#site-header");
   const nav = $("#site-nav");
   const menu = $(".menu-toggle");
+  const menuLabel = $("span", menu);
   const navLinks = all("a", nav);
   const navSections = navLinks.map(link => $(link.hash));
 
@@ -14,6 +15,7 @@
     nav.classList.toggle("open", open);
     menu.setAttribute("aria-expanded", String(open));
     menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (menuLabel) menuLabel.textContent = open ? "Close" : "Menu";
   }
 
   menu.addEventListener("click", () => {
@@ -53,43 +55,32 @@
   }, { passive: true });
   onScroll();
 
-  // Quiet scroll reveals on selected beats (never hides content if IO unavailable or reduced motion).
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    const reveals = all("[data-reveal]");
-    const revIO = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove("is-pending");
-          revIO.unobserve(entry.target);
-        }
-      }
-    }, { threshold: 0.14 });
-    reveals.forEach(el => {
-      if (el.getBoundingClientRect().top > innerHeight) {
-        el.classList.add("is-pending");
-        revIO.observe(el);
-      }
-    });
-  }
+  // Header shadow and active section indicator on scroll.
 
   // Lightbox viewer for phone screenshots.
   const viewer = $("#viewer");
   const viewerImage = $("img", viewer);
   const viewerTitle = $("#viewer-title");
-  function enlarge(src, title) {
+  let lastTrigger = null;
+  function enlarge(src, title, trigger = document.activeElement) {
+    lastTrigger = trigger instanceof HTMLElement ? trigger : null;
     viewerImage.src = src;
     viewerImage.alt = title;
     viewerTitle.textContent = title;
     viewer.showModal();
     $(".viewer-scroll").scrollTop = 0;
   }
+  viewer.addEventListener("close", () => {
+    if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus({ preventScroll: true });
+    lastTrigger = null;
+  });
   $(".circle", viewer).addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", event => {
     if (event.target === viewer) viewer.close();
   });
   all("[data-enlarge]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
-    enlarge(link.href, $("img", link).alt);
+    enlarge(link.href, $("img", link).alt, link);
   }));
 
   // 19 real privacy-masked Android screens.
@@ -166,7 +157,7 @@
         "Checks your connection and notifies you when a signed APK update ships.",
         "Check the connection, update or disconnect the app."],
       ["linked-accounts", "Accounts", "Sign in inside NextRole",
-        "Connect LinkedIn, Naukri and Indeed directly in the app — no VNC window required.",
+        "Connect LinkedIn, Naukri and Indeed directly in the app. No VNC window required.",
         "Saves the session in your workspace profile and clears stale login blocks.",
         "Connect or disconnect each platform separately."],
       ["ai-keys", "AI provider", "Bring your own AI key",
@@ -182,6 +173,21 @@
   const screens = Object.values(groups).flat();
   const screenPath = key => "assets/images/screen-" + key + ".webp?v=2";
 
+  function swapPreviewImage(img, nextSrc, nextAlt) {
+    if (img.getAttribute("src") === nextSrc) {
+      img.style.opacity = "1";
+      img.alt = nextAlt;
+      return;
+    }
+    const restore = () => { img.style.opacity = "1"; };
+    img.onload = restore;
+    img.onerror = restore;
+    if (!reducedMotion.matches) img.style.opacity = "0.7";
+    img.alt = nextAlt;
+    img.src = nextSrc;
+    if (img.complete) restore();
+  }
+
   // Hero phone switcher (upright clean screen, zero overlapping badges).
   const heroBtn = $(".phone-frame");
   const heroImg = $("img", heroBtn);
@@ -195,47 +201,46 @@
       c.classList.toggle("active", on);
       c.setAttribute("aria-pressed", String(on));
     });
-    heroImg.style.opacity = "0.55";
-    heroImg.onload = () => { heroImg.style.opacity = "1"; };
-    heroImg.src = screenPath(key);
-    heroImg.alt = found[2];
+    swapPreviewImage(heroImg, screenPath(key), found[2]);
     heroBtn.setAttribute("aria-label", "Enlarge the " + found[1] + " screen");
   }));
-  heroBtn.addEventListener("click", () => enlarge(heroImg.src, heroImg.alt));
+  heroBtn.addEventListener("click", () => enlarge(heroImg.src, heroImg.alt, heroBtn));
 
   // Interactive Master Profile Prompt grounding sample (clearly labeled as local sample).
   const samples = {
     challenge: {
       ok: true,
       pill: "Answered",
-      mode: "synthesized · 90% confidence",
+      mode: "Drafted from sample profile",
       answer: "I migrated four production services to Amazon EKS using Terraform modules, keeping deployments repeatable across staging and production.",
       quote: "Source quote: “Migrated 4 production services to Amazon EKS with Terraform”"
     },
     notice: {
       ok: true,
       pill: "Answered",
-      mode: "mapped · 95% confidence",
-      answer: "15–30 days",
+      mode: "Matched exact option",
+      answer: "15 to 30 days",
       quote: "Source quote: “Notice period: 30 days, negotiable” (matched exact option verbatim)"
     },
     consent: {
       ok: false,
       pill: "Needs you",
-      mode: "hard-gated in code · LLM skipped",
+      mode: "Paused by safety rule",
       answer: "Consent checkboxes never auto-fill. This pauses for your tap on Review before continuing.",
-      quote: "Blocked by safety rule: consent & declaration checkbox"
+      quote: "Blocked by safety rule: consent and declaration checkbox"
     },
     currency: {
       ok: false,
       pill: "Needs you",
-      mode: "abstained · missing unit",
+      mode: "Paused, missing currency",
       answer: "Expected CTC currency (USD) is not specified in your Master Profile Prompt. NextRole refuses to invent exchange rates.",
-      quote: "Profile lists INR only — answer once to remember for similar roles"
+      quote: "Profile lists INR only. Answer once to remember it for similar roles."
     }
   };
   let activeQ = "challenge";
   let activeProvider = "Gemini";
+  const qaPanel = $("#qa-panel");
+  const qaTabs = all(".q-btn");
   const qaStatus = $("#qa-status");
   const qaMode = $("#qa-mode");
   const qaAnswer = $("#qa-answer");
@@ -243,20 +248,39 @@
   function renderQaSample() {
     const s = samples[activeQ];
     qaStatus.textContent = s.pill;
-    qaStatus.className = "status-pill " + (s.ok ? "ok" : "hold");
+    qaStatus.className = "status-tag " + (s.ok ? "ok" : "hold");
     qaMode.textContent = s.ok ? s.mode + " · " + activeProvider : s.mode;
     qaAnswer.textContent = s.answer;
     qaQuote.textContent = s.quote;
   }
-  all(".q-btn").forEach(btn => btn.addEventListener("click", () => {
-    activeQ = btn.dataset.q;
-    all(".q-btn").forEach(b => {
-      const on = b === btn;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", String(on));
+  qaTabs.forEach((btn, i) => {
+    btn.addEventListener("click", () => {
+      activeQ = btn.dataset.q;
+      qaTabs.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      qaPanel.setAttribute("aria-labelledby", btn.id);
+      renderQaSample();
     });
-    renderQaSample();
-  }));
+    btn.addEventListener("keydown", event => {
+      const target = {
+        ArrowDown: i + 1,
+        ArrowRight: i + 1,
+        ArrowUp: i - 1,
+        ArrowLeft: i - 1,
+        Home: 0,
+        End: qaTabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      const next = qaTabs[(target + qaTabs.length) % qaTabs.length];
+      next.focus();
+      next.click();
+    });
+  });
   all("[data-provider]").forEach(btn => btn.addEventListener("click", () => {
     activeProvider = btn.dataset.provider;
     all("[data-provider]").forEach(b => {
@@ -277,20 +301,19 @@
       c.classList.toggle("active", on);
       $(".step-trigger", c).setAttribute("aria-pressed", String(on));
     });
-    const nextSrc = "assets/images/" + card.dataset.stepImg;
-    if (stageImg.getAttribute("src") !== nextSrc) {
-      stageImg.style.opacity = "0.55";
-      stageImg.onload = () => { stageImg.style.opacity = "1"; };
-      stageImg.src = nextSrc;
-      stageImg.alt = card.dataset.stepAlt;
-    }
+    swapPreviewImage(stageImg, "assets/images/" + card.dataset.stepImg, card.dataset.stepAlt);
   }
+  let manualStepUntil = 0;
   stepCards.forEach(card => {
-    $(".step-trigger", card).addEventListener("click", () => activateStep(card));
+    $(".step-trigger", card).addEventListener("click", () => {
+      manualStepUntil = Date.now() + 900;
+      activateStep(card);
+    });
   });
-  stageZoom.addEventListener("click", () => enlarge(stageImg.src, stageImg.alt));
+  stageZoom.addEventListener("click", () => enlarge(stageImg.src, stageImg.alt, stageZoom));
   if ("IntersectionObserver" in window && matchMedia("(min-width: 1025px)").matches) {
     const stepIO = new IntersectionObserver(entries => {
+      if (Date.now() < manualStepUntil) return;
       const visible = entries.find(e => e.isIntersecting);
       if (visible) activateStep(visible.target);
     }, { rootMargin: "-35% 0px -45% 0px", threshold: 0 });
@@ -322,8 +345,20 @@
   async function playVideo(time) {
     message.textContent = "";
     try {
-      if (time !== undefined) video.currentTime = time;
+      if (time !== undefined) {
+        if (video.readyState >= 1) {
+          video.currentTime = time;
+        } else {
+          video.addEventListener("loadedmetadata", () => {
+            video.currentTime = time;
+            syncChapters();
+          }, { once: true });
+        }
+      }
       await video.play();
+      if (time !== undefined && video.readyState >= 1 && Math.abs(video.currentTime - time) > 1) {
+        video.currentTime = time;
+      }
     } catch (err) {
       if (err.name !== "AbortError") {
         message.textContent = "Playback could not start. Try the player controls or reload the page.";
@@ -385,7 +420,8 @@
         btn.type = "button";
         btn.className = "thumb-btn";
         const mini = new Image();
-        mini.loading = "lazy";
+        mini.width = 52;
+        mini.height = 76;
         mini.alt = "";
         mini.src = screenPath(item[0]);
         btn.append(mini, item[1]);
@@ -447,21 +483,30 @@
       return;
     }
     swiped = false;
-    enlarge(tourImg.src, tourImg.alt);
+    enlarge(tourImg.src, tourImg.alt, tourZoom);
   });
   showScreen(0);
 
-  // Copy APK SHA-256 checksum.
+  // Copy APK SHA-256 checksum (selects text as fallback if Clipboard API is unavailable).
   const copyBtn = $("#copy-sha");
   const copyLabel = $("#copy-label");
+  const shaEl = $("#apk-sha");
+  let copyTimer = null;
   copyBtn.addEventListener("click", async () => {
-    const sha = $("#apk-sha").textContent.trim();
+    const sha = shaEl.textContent.trim();
+    clearTimeout(copyTimer);
     try {
       await navigator.clipboard.writeText(sha);
       copyLabel.textContent = "Copied";
-      setTimeout(() => { copyLabel.textContent = "Copy"; }, 1800);
+      copyTimer = setTimeout(() => { copyLabel.textContent = "Copy"; }, 1800);
     } catch {
-      copyLabel.textContent = "Select text";
+      const sel = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(shaEl);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      copyLabel.textContent = "Selected";
+      copyTimer = setTimeout(() => { copyLabel.textContent = "Copy"; }, 2200);
     }
   });
 })();
